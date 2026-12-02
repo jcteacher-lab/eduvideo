@@ -1,6 +1,6 @@
 # EduVideo · Rúbrica digital para evaluar videos educativos
 
-Herramienta web autocontenida que aplica una rúbrica de **27 criterios** para evaluar videos educativos de matemáticas de YouTube y TikTok: calcula un índice ponderado, emite un diagnóstico y sugiere una estrategia didáctica. Implementada en un **solo archivo HTML**, sin dependencias de servidor y funcional sin conexión.
+Herramienta web que aplica una rúbrica de **27 criterios** para evaluar videos educativos de matemáticas de YouTube y TikTok: calcula un índice ponderado, emite un diagnóstico y sugiere una estrategia didáctica. Implementada en un **solo archivo HTML**, sin dependencias de servidor y funcional sin conexión.
 
 
 $$
@@ -186,7 +186,9 @@ El proyecto es deliberadamente mínimo: **un solo archivo HTML** que contiene la
 EduVideo/
 ├── Index.html    # La aplicación principal
 ├── styles.css    # Hoja de estilos
-
+├── /js
+├── /data
+├── /scripts
 ├── README.md                             # Este documento
 └── LICENSE                               # Texto de la licencia
 ```
