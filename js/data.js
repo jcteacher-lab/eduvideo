@@ -1,0 +1,100 @@
+// data.js — rúbrica completa (R). El CSV demo vive en data/demo.csv.
+const R = {
+  version: "2.0",
+  levels: [
+    { v: 1, n: "Total desacuerdo", d: "No se cumple o está ausente." },
+    { v: 2, n: "Desacuerdo", d: "Se cumple solo en parte; las omisiones limitan su uso (entre los niveles 1 y 3)." },
+    { v: 3, n: "De acuerdo", d: "Se cumple, con omisiones menores que no afectan el objetivo." },
+    { v: 4, n: "Muy de acuerdo", d: "Se cumple plenamente y de forma evidente en todo el video." },
+  ],
+  dims: [
+    {
+      id: "cur", short: "Curricular",
+      title: "Dimensión 1. Curricular", w: 20,
+      desc: "Alineación con objetivos, contenidos del programa y uso autónomo.",
+      items: [
+        { id: "c1", t: "Objetivos explícitos", d: "El video declara con claridad qué aprenderá el estudiante (al inicio, en la narración o en la descripción).", ref: "RT17", n4: "Declara con claridad el aprendizaje esperado desde el inicio (voz o texto).", n1: "No menciona qué se aprenderá." },
+        { id: "c2", t: "Relevancia y eficacia curricular", d: "El contenido corresponde a una progresión de aprendizaje de Pensamiento matemático y permite lograr el objetivo declarado.", ref: "SEP23,RT17", n4: "Corresponde con claridad a una progresión de Pensamiento matemático y logra lo declarado.", n1: "No se relaciona con el programa o no logra su objetivo." },
+        { id: "c3", t: "Contenidos explícitos", d: "Presenta o enumera los temas que trata (índice, capítulos o marcas de tiempo).", ref: "RT17", n4: "Presenta índice, capítulos o marcas de tiempo de los temas.", n1: "No indica qué temas aborda." },
+        { id: "c4", t: "Material de acompañamiento", d: "Ofrece o sugiere ejercicios, guías o enlaces que permiten integrarlo a la planeación didáctica.", ref: "RT17,RB19", n4: "Incluye ejercicios, guía o enlaces utilizables en la planeación.", n1: "No ofrece ningún material de apoyo." },
+        { id: "c5", t: "Uso autónomo", d: "El estudiante puede verlo solo, pausarlo y repasarlo para explorar o reforzar sin apoyo del docente.", ref: "RT17,RA16", n4: "Se entiende, y puede pausarse y repasarse, sin ayuda del docente.", n1: "Requiere explicación adicional para comprenderse." },
+      ],
+    },
+    {
+      id: "tec", short: "Técnica",
+      title: "Dimensión 2. Técnica, estética y expresiva", w: 20,
+      desc: "Calidad audiovisual, diseño y narrativa.",
+      items: [
+        { id: "t1", t: "Calidad de imagen", d: "Imagen nítida, legible en pantallas pequeñas y sin distractores visuales.", ref: "RT17", n4: "Imagen nítida y legible incluso en pantalla pequeña; sin distractores.", n1: "Imagen borrosa, ilegible o con distractores constantes." },
+        { id: "t2", t: "Calidad de audio y locución", d: "Audio claro, sin ruido de fondo, con buena dicción y volumen constante.", ref: "RT17", n4: "Audio claro, volumen constante y buena dicción.", n1: "Audio ininteligible, con ruido o volumen irregular." },
+        { id: "t3", t: "Recursos gráficos y animaciones", d: "Textos, colores, gráficos o animaciones aclaran los conceptos y no solo adornan.", ref: "RT17,MA21", n4: "Gráficos y animaciones aclaran los conceptos.", n1: "Sin apoyos gráficos, o solo decorativos que confunden." },
+        { id: "t4", t: "Sincronización audiovisual", d: "Lo que se dice coincide con lo que se muestra en cada momento.", ref: "RT17,MA21", n4: "Lo que se dice coincide siempre con lo que se muestra.", n1: "Voz e imagen casi siempre desfasadas." },
+        { id: "t5", t: "Estructura, ritmo y narrativa", d: "Secuencia ordenada con ritmo adecuado (ni apresurado ni saturado de información).", ref: "RT17", n4: "Secuencia ordenada con ritmo adecuado.", n1: "Desorganizado, demasiado rápido o saturado." },
+      ],
+    },
+    {
+      id: "ped", short: "Pedagógica",
+      title: "Dimensión 3. Pedagógica y motivacional", w: 25,
+      desc: "Motivación, rigor, claridad e integración metodológica.",
+      items: [
+        { id: "p1", t: "Enganche y motivación", d: "Capta el interés desde el inicio y lo mantiene; el ejemplo o la pregunta inicial resulta atractivo para estudiantes de bachillerato.", ref: "RT17,BR16", n4: "Capta el interés desde el inicio y lo mantiene.", n1: "Monótono; se pierde la atención en los primeros minutos." },
+        { id: "p2", t: "Duración y segmentación", d: "La duración es proporcional al objetivo; si es larga está dividida en partes. Referencia orientativa: unos 6 minutos o menos por segmento.", ref: "BR16,GU14", n4: "Duración proporcional al objetivo; segmentado si es largo.", n1: "Muy largo y sin segmentos ni capítulos." },
+        { id: "p3", t: "Rigor científico y actualización", d: "La información matemática es correcta, sin errores conceptuales ni de procedimiento, y está actualizada. CRITERIO CRÍTICO: con puntaje de 1 o 2 el video no se recomienda.", ref: "RT17,RB19", crit: true, n4: "Contenido correcto, sin errores y actualizado.", n1: "Errores conceptuales o de procedimiento evidentes." },
+        { id: "p4", t: "Precisión, concreción y lenguaje", d: "Evita información prescindible; el vocabulario es riguroso, comprensible y adecuado al nivel.", ref: "RT17", n4: "Directo, con vocabulario riguroso y adecuado al nivel.", n1: "Divaga, con vocabulario impreciso o inadecuado." },
+        { id: "p5", t: "Síntesis y reiteración", d: "Repite o resume las ideas centrales al inicio, durante o al cierre.", ref: "RT17,MA21", n4: "Resume o repite las ideas centrales.", n1: "Nunca retoma ni sintetiza las ideas clave." },
+        { id: "p6", t: "Compatibilidad metodológica e indagación", d: "Es compatible con la metodología en que se usará (p. ej., aula invertida) y plantea preguntas o retos que promueven la reflexión y el debate posterior.", ref: "RT17,RB19", n4: "Compatible con la metodología prevista y plantea preguntas o retos.", n1: "No se integra a la metodología ni invita a reflexionar." },
+        { id: "p7", t: "Lenguaje inclusivo y respeto", d: "Atiende la perspectiva de género y no es discriminatorio ni ofensivo.", ref: "RT17", n4: "Lenguaje inclusivo y respetuoso en todo el video.", n1: "Contiene expresiones discriminatorias u ofensivas." },
+      ],
+    },
+    {
+      id: "did", short: "Didáctica mat.",
+      title: "Dimensión 4. Didáctica específica de las matemáticas", w: 20,
+      desc: "Articulación concepto–procedimiento, gradación y pensamiento matemático.",
+      items: [
+        { id: "d1", t: "Conocimientos previos", d: "Identifica o recuerda lo que el estudiante necesita saber antes de verlo.", ref: "RT17", n4: "Recuerda o identifica los conocimientos previos necesarios.", n1: "Supone saberes previos sin mencionarlos." },
+        { id: "d2", t: "Concepto y procedimiento", d: "Presenta conceptos (conocimiento declarativo) y métodos de solución (procedimental) y los relaciona.", ref: "RT17,SEP23", n4: "Presenta el concepto y el procedimiento y los relaciona.", n1: "Solo mecaniza pasos o solo define, sin vincular." },
+        { id: "d3", t: "Gradación de dificultad", d: "Avanza de lo simple a lo complejo con ejemplos de dificultad creciente.", ref: "RT17", n4: "Ejemplos de dificultad creciente.", n1: "Salta sin gradación a lo complejo." },
+        { id: "d4", t: "Contexto y aplicación", d: "Relaciona el contenido con situaciones del entorno del estudiante, otras asignaturas o el ámbito laboral.", ref: "RT17,SEP23", n4: "Relaciona con situaciones reales, otras asignaturas o el trabajo.", n1: "Sin contexto ni aplicación." },
+        { id: "d5", t: "Errores comunes", d: "Señala errores sistemáticos o confusiones habituales y cómo evitarlos.", ref: "RT17", n4: "Señala errores comunes y cómo evitarlos.", n1: "No advierte los errores frecuentes." },
+        { id: "d6", t: "Pensamiento matemático", d: "Estimula razonar, argumentar, modelar y resolver problemas, no solo mecanizar algoritmos.", ref: "SEP23,RT17", n4: "Estimula razonar, argumentar y modelar.", n1: "Solo mecanización de algoritmos." },
+      ],
+    },
+    {
+      id: "acc", short: "Accesibilidad",
+      title: "Dimensión 5. Accesibilidad y condiciones de uso", w: 15,
+      desc: "Subtítulos, inclusión, publicidad y acceso.",
+      items: [
+        { id: "a1", t: "Subtítulos e idioma", d: "Cuenta con subtítulos precisos (no solo automáticos) o versión en el idioma requerido.", ref: "RT17,W23", n4: "Subtítulos precisos o idioma adecuado para el grupo.", n1: "Sin subtítulos y en un idioma no comprensible para el grupo." },
+        { id: "a2", t: "Accesibilidad sensorial y cognitiva", d: "Puede seguirse con baja visión o discapacidad auditiva (contraste, narración de lo escrito, transcripción) y sin sobrecarga cognitiva.", ref: "W23,RT17", n4: "Puede seguirse con baja visión o discapacidad auditiva y sin sobrecarga.", n1: "Inaccesible: bajo contraste, sin narración de lo escrito." },
+        { id: "a3", t: "Publicidad y distracciones", d: "Sin anuncios intrusivos, enlaces comerciales u otros elementos que desvíen la atención.", ref: "RT17", n4: "Sin anuncios ni enlaces comerciales intrusivos.", n1: "Publicidad o enlaces que interrumpen constantemente." },
+        { id: "a4", t: "Gratuidad y acceso", d: "Es de acceso libre y gratuito, y se reproduce sin plugins ni cuentas de pago.", ref: "RT17", n4: "Acceso libre y gratuito, sin plugins.", n1: "Requiere pago, cuenta de pago o software adicional." },
+      ],
+    },
+  ],
+  refs: {
+    RT17: "Romero-Tena, R., Ríos-Vázquez, A., & Román-Graván, P. (2017). YouTube: Evaluación de un catálogo social de videos didácticos de matemáticas de calidad. Prisma Social, 18, 515–539.",
+    RB19: "Ratnayake, I., Bruder, R., Johlke, F., & Feldt-Caesar, N. (2019). Quality criteria for teachers to choose video tutorials for different learning situations. EDULEARN19 Proceedings, 3669–3674. https://doi.org/10.21125/edulearn.2019.0957",
+    BR16: "Brame, C. J. (2016). Effective educational videos: Principles and guidelines for maximizing student learning from video content. CBE—Life Sciences Education, 15(4), es6. https://doi.org/10.1187/cbe.16-03-0125",
+    GU14: "Guo, P. J., Kim, J., & Rubin, R. (2014). How video production affects student engagement: An empirical study of MOOC videos. Proceedings of the First ACM Conference on Learning @ Scale, 41–50. https://doi.org/10.1145/2556325.2566239",
+    MA21: "Mayer, R. E. (2021). Multimedia learning (3.ª ed.). Cambridge University Press. https://doi.org/10.1017/9781316941355",
+    W23: "World Wide Web Consortium. (2023). Web content accessibility guidelines (WCAG) 2.2. https://www.w3.org/TR/WCAG22/",
+    SEP22: "Secretaría de Educación Pública. (2022, 2 de septiembre). Acuerdo número 17/08/22 por el que se establece y regula el Marco Curricular Común de la Educación Media Superior. Diario Oficial de la Federación. https://dof.gob.mx/nota_detalle.php?codigo=5663344&fecha=02/09/2022",
+    SEP23: "Secretaría de Educación Pública. (2023). Progresiones de aprendizaje: Pensamiento matemático (2.ª ed.). Subsecretaría de Educación Media Superior.",
+    RA16: "Ramírez-Ochoa, M. I. (2016). Posibilidades del uso educativo de YouTube. Ra Ximhai, 12(6, Edición especial), 537–546.",
+  },
+  short: {
+    RT17: "Romero-Tena et al. (2017)", RB19: "Ratnayake et al. (2019)",
+    BR16: "Brame (2016)", GU14: "Guo et al. (2014)", MA21: "Mayer (2021)",
+    W23: "W3C (2023)", SEP22: "SEP (2022)", SEP23: "SEP (2023)", RA16: "Ramírez-Ochoa (2016)",
+  },
+  th: { hi: 80, mid: 65 },
+  publicacion: { min_evals: 2, discrepancia_pp: 15, vigencia_meses: 12 },
+  exp: [
+    { id: "x1", t: "Claridad: entendí la explicación" },
+    { id: "x2", t: "Ritmo: la velocidad fue adecuada" },
+    { id: "x3", t: "Utilidad: me ayudó a resolver ejercicios" },
+    { id: "x4", t: "Accesibilidad: pude verlo sin barreras (subtítulos, audio, imagen)" },
+    { id: "x5", t: "Motivación: me mantuvo interesado" },
+  ],
+};
+if (typeof module !== "undefined") module.exports = { R };

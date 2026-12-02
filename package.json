@@ -1,0 +1,10 @@
+{
+  "name": "eduvideo-dd644",
+  "version": "3.0.0",
+  "private": true,
+  "description": "EduVideo DEMO · evaluación pedagógica de videos didácticos",
+  "scripts": {
+    "test": "node --test js/test/",
+    "serve": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EduVideo DEMO · Evaluación pedagógica de videos didácticos · DD644</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23611232'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23a57f2c' stroke-width='2'/%3E%3Cpath d='M25 19 L25 45 L45 32 Z' fill='%23f3ecd8'/%3E%3C/svg%3E">
+  <link rel="shortcut icon" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+  <body>
+    <header class="top">
+      <div class="wrap bar">
+        <span class="logo"
+          ><img
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAO8AAABcCAIAAAAJTHU1AABLzElEQVR4nO29d5gd130e/J465fa92wuwABa9ECQBgk2kRFKirOpGF1mW5diOa1wS53P8PE4c27GT2HH77LhEzXJsuciSG0VKLBJJSawgQfS6wAKLBbbv7VNO+/64u4sFSEKkJeXLI+37XAxm5045d+Y9v/mdXzvEOYdVrOIbAvT/7wasYhVfM6yyeRXfOFhl8yq+cbDK5lV844B/xT1WDhLJKze1/yQAgQbsUv8gAIVd2n9FnyHWAXbxD9r+Z1f0KtI+m1s6s7MA4CwoDKUOlAAMV07RvpgjVzfSrWzuKr5Z8BVkc5t5FjCwFta1/2pv1UsfCxg4YC52EdACYiCFVk5pFUNrGAulYWCaTcCmNmm5poLRsBpQQHupAAM4QMWAaW+1L/7zQ+rsGBIFrSpJtQWrgSRRiw1oLR5jl85gl9vtXtHrVvGNjuuy2bVF7BVBuciVlTKPLC0dcj6hgHWwVgtAEMqFACUuiUE5ABYGADilghCClMEwaAbLgPaHOxALwYDUQhuo5Pj+5z76e7997NOfhE7Knq9VnUN7UiDSACCRNhxelb2rVP7mw2trGksUJgQMMKDtbQZgbY4vdQRHFlkeOOgEQgLgSGNYA86MsSwMHYFSBkAcNXKBR00smQQSOAJHQSgsA+giJa1FVIcvAWOblReeerQ+MRqEdN0739UBgriBMINQwEI5sBJpvx7YonpzRfNZxTcbrqs3t7lFQchVqqwGCLmyiwXcEpkEsbAU0Iv6MOOM89iAMBjGAgrpZdKpS0LF8CXiBI7CEYDCUYDCEThASjTrIA5J1A+3Pgznjhz9y//2m7cdOHbvv/ohdHdhbsYEGZbLOdAUoEvsZcvyeJXK35Qgr+kLXOYpXRxm2SW9Fle/xu3iLlYCJo6gNecCjIExUKpBU0A5ZAi4crh88aO/8evNc+dcvZbJ+ARwixdoS3tKLaAVc9ajCBmZm57MeTyJW3OVRuJlt95++zt/4oexaxsEiwHiZSJnAyLbWsry4M8RWFi2arH5JsNXsmmQq/6nS4RetihQgMESgMGmSdPzJIRc/No5lWjrSQ20oiQbenAOlkUnzoWT0yKODLeGWoBaLItnOIARCme1M02r0KgbyUPBOKdMeoc/98jc7OVv++mfyL3lTb4nlWllWUjaxHVLOgZgYXHlr1V8s+C60otaEAuyaMegK9TRNok5rID1YKWzzBrPGuhEXxibfvkAqlUYKxht758JPeKAVoRz5/X45WC20pmaQKfCamFTzypplXRKOMWdMnHDpE1OlBAkDD1jE2OSQFAW129cOzR/4sTv/+IvHv74X6BaF5byVoNZC2Ph7KIBhtjr/ahVfOPitWUzWbHEtfYNLFohLCxg2oY7jUZUPXL4z/7kQ5cuTf3gD//Ylve8C0JSSSAZA4zVVFLVrIYeDQhCisgYQxxALBzgHDHt3pX1hU5jlSgNF/qSs8AZ1Wg0QhHMXbpQzmZ8g8f//K9mJqbueeABjKyFMqAAoYsdbsmGvYpvNlxP03DAYMkV4wUIwAisdYISlypQhnoL0kO9gbGxx//so88/9lguky2n5vH/9Wfry73yrjdxa0Kwlk0poxD20NljTa66it7cwjwyPgOBo5QAIM4BcJbAKk0JJ4wCNlGGwoFw7lNwSpWNa/ViR6dO7LOf+NTU6fHv/ZmfxfYtkBQuibQKclkHxEnseb6rmvHNhtfUNBysgV0e9i2bc4mDpIQ4RLUGrIP01OFjT/zpR/7wF39p/OkX1omATy+UlZHV6lOf+jRGT8MY1qiFRjMdQ8WXJs7HKq6ndRoK4iAMZQ7cglnwpQ91oA7MUuYodYRYRhx1hE4uzAW5MJ/LNGbmk8nZXEomD5/82G/9zukHPwtlIESbyhYQjOs0/T9zB1fxfw9eUzbbFaa3K3AAQaVSKxbymVIJyqDV+uTH//zY089m40TNzmzq60lhqUlVag8/81TP+sGdH3w/6ShyYxE1EEVYqHZn8zSKmSPOYoXVmtqrZemSs5q2zdmaEpnNQkqilCdlNpsPqRyvt46/fDhcu6Zz2+bSjs1JkljKpJCcyUX/5Kp8/mbCV9Q02gu6MvKhUMwDQJqiFQFksL//mFb5IMh25Kv1hUzerzcaoJ4H8sznHuwf6CzfeWc6MXFw/0v1ifGDj32hm6BL+BnGq83kiqWPWACOLEdtWAu6xEUKwBBQ4c0sVIgmYZhrWjNZnQ36Bu654/Z7v+d7xJo1INTzAgMQOJMqJuXX/Gat4v9yvKa92cEqWMBJMDgKA2DRsKwJjDMkjaU2cAynz/72z/xc6+LEcD6sT09kc2GSRJYBUjQSPbRxc2JcvRZJyjyj3UI1Ryxt1OcWFoK+npRdo+pcYbNr+/WWJbSzlBhjjCVcEVHV4B2dd7z73bd+3/sw0AfBQCgEBaC1hTLcE6sewW82XE8202Uy2CvGW0NQS9NACuF5kAbNCD0dazZuGJ2faTRrhXy+0agUitk4jRr1Sl+pc+LggVKpy9Qi7oWNWl3AuUwQ5LJD5eJMq+WutqYRZx1ZXC4TetlE4YFaIRaStM507+5dd337t6+79z50dCCNreOWSThHCOGMwqfAKpW/6XA9Nred1YtUXoIBuJQJbAoVGiMYkM/c/Y63Thw+SCvVcrFAUJeJEpQySkKjOxgN0lQympPCdnVWagupT85UZnPZUDgWqquuSJZ6TfuCts11B7S1DWUiE7NSfvNNN9z0nnetefvbkMkarVghQ8Gpu8qvEyep768qG99cuA6bqQVFO8ZoWUQ7SEeXYpSp4ByOoVntvvmmbKmDz85HjaafyUzPTnaU8x2lrqkLl/q7+7VBC2a6XgvKxRmiB7p6K1Hdy+fSpmJ28dzLQ0BLYNo2YwdhaFaBOCSMJpSQXJBQbL/7jrt+6AewdRMEs87CDzRoksTMwZc+sNghfE9e7bJ8DbgVfeg1jdTXxGC/9hmuv3xj+76+a13z7dcV17tFrwoKrGynfdU7+TUcq1/PprEYfU8gGYhqwipQDk0k4aZSZ6UOAJhdQKEAHm696caxictpVJ+NWigV40xOJTrMdEVNxEqTYjb16QUV6e6Sl89tuvstPhfOEWesJEx4XpPaSKXMgXhiTkelcsfc+YmRbLc5cFbVmucql+XaoUYm/9YHHtjz7negXISzIJzydlif9TwOwEETQhcDSohdikJadl9eHTZKlu7llV98nUf1iq/cFTP861y2Y10oXtcS7cSFay/6iuXydvJ1ZvMilb8ar5RdsVxuLF2Z4fFV4jXZTAGXggmkGlJYMDd7/Ojjf/cPd9/2pt6bb2N+FqmFUSAM2pmjx+JaY3Z+pkDQ2dmZGF2fbRSCTFjIzc0u+OUO0lHYfMOm77zj1q4d25AvwTGAIRMAFIkCFwjo4tiPE3gAARTQwIs/8u9PvnRI9PVNCvLdP/njIzfdgu4eEMAZOArrrEsJlwa2fTsYsSCAXe79VzPklQy4Fl9ZPn41oK97eW2LXidep+T/FyyBr4WDdSWh6cq/vyYBYq/JZuLgE0BDcsDG0PGnP/zhc089a4+eyX3ywTvvv794yx50dSLj4eTxRz/+5wcfe2x9X69ZWMBUtdMPO0l2amphrmSHbrvhxvveXN69C2vWYGa+/vLxi2fOz168PD9facQJ5SyXyZZ6e/Ijgz0jw93Dw+jrhseQpjBAosK1vfXRE7a/8F9+67+SNZvghyuaCBDKqDCg194L0rbuGfeKzdcmWZFr5A15tbfhq9Fs5duTvK4leb1yeenq5JprrVi/Ju7gqp/zetvzL1m+MayUKVgOPn/VPb4meO2I0Hb6VDWmeQYTjT/y4G/+u3+/q7tvfvxyvtxdMbZn+9Zv/773FTs6/vZ//s8XH3rkxnXrK5cu9eYLLNaNWlOGYdeG4R1ve1PHu94Oq2rjF5554sv7n34+mq935IuCikqz3oL1vCDLpHGuSY3IeN3d3fm+rlveed+Gt9yFag1e7sj/+KMTo6e/83d/FYGHoAuawlowBk5AAOIcAQhp2w8XUwaXg+mIdlfIeyW/YIXEsQTWwS1tYe28w9cts+xXqwdfF27Fs15q7cqWX6tfkK8xN14J+oal+dXtf7UImqt+41eJ68Y3A4hipAlqlT/74A9Ek5dLvrdQmUsdDXJ5RWgSq0B6OSldGrtGnDVUJ6koZGOBrg3D9/30T2LLpouf+cxDDz18/uz51kKro6Mjky84SgrdXb0j63lPOWlFZnx27tzF+UuTqtkMKEcga55ds3PL9/2rD/hr16UvH5bbNmJdGUwAGaTEOUIEa7dQGwNKGKfXDPdIm6Gw9qqBIF1eswCFbWcWWDgKa0EpxOuXnFef4fXpwXjFQ77ek6EOV/2upWstt3m5De0dFg2qXzddgy7ruK9zuRIrt6zsc+SqHb/a3nhd74lT0hjUkvE//dBn/uhPNvf3nDhzrHOwN4Gbn6+EThQzBau0UsoIOOcCGniZcCZt3nb/vdv/3c/i/NiHf+/3z549lwmyxJLBgeG9t9229aYb0NODQg6FnI1qVPogPpTD7Lw+cvzFL37pyKGDs83aVGW2q7v73e9+9473vBMDZevF2ssJZIgTy13YGOcs4RxYcrLYK41v3ym8xj1sY1nHcEuPQLzxG/h6VclFrrnXzQeClWxevpxbZIBbcfVFPlOwr/Wr+6pf8Ea15mt0uisnWrH+f4jNBraFOOcMnj78kX/z8z2NmKvWpfp0prtQTaOMCLIxSCv1qCShV+VmzqqI88lG9Yd/6sc3/sAH5z/36Ec+8rFGpR6E2Y7unrd/63vXfMv9yIQgaGe8AoAUoIDWsAoeh3NYqGJq7uVHn/rHj/2Fn1iTJmu3bvm+//hvcevmqlM5UoTloIyAGMA5cHLVwN8tPef2HXrls31Vciyz4Y2+qd+QCWFRC2pLVfI6lld30eVrLUn6dldczMmkV3rj11HZ+JexeSVWWJeWWb5yHPh1Y7OGbSIqwD34S//99Kce7o+Vrs4V+wpz9fmUmlKYJZWYJ6ZUKC0k8ZSKaH/nRaL+9c//XN/um88+8dQ/fuofzp87P7Jh011vfsuu938/ciEYg1MA4AcAoDUIQegDAIyBZtTBOSQWCzGq0RP/+b9dOHN2Po6qAfnx3/3V7tv2wggwAcYN6Ep1+Io/kcARmLaBDhC4luvLWPk2XJJ2FG/kdq449vXqzex653s1uFch9Ip3jW13Xrpoz6HuX/Ju+Xphqc2WLGnbbSzf4VewGa+nusv18ZqPjwASHGB3f9t7e/feOKoSXepILPN5EFghLFPE1ZidgVJh4IeFZkvtu+vNfW972+hTX/7Yn35UNeLenv6f+g//ftc9d6FVw9mzmK9jYg4Tc5iZV+PnoVqQFA5oKMzFbDLChRrmIkQpYGHUm3/tP7/tHd/ig3lT9Yd/4XfwxHFoaqMYRjPY9vDOAUo5a+HSxVIfxIE4S2C1TtuCOo2taw8SDYhD1EzJ8ujaggL1eoOC0iXfJ1lScNsrrWbTWU1go6hGoJVqEWjnEuJSowxZUiGMcm4pPYcCaWra684sbtGpdkCqTHuMGsWpAxrNyAFJqh1gHbRx7W+1cUpbt/hzUK+2lp+L0UtKCyjAKZhShoACxGidxqZ9yPLHmcUVWKjEWt3OHtavtU97JWqmy4e0tyRxSoBqpbZ8i6xxy+tGWwLMzsy175s1jlhLoQgMhQZUmrTasjdN1OK1vg74ClFHLo292GL0/Et//+Az//jPrYsXhjryOqlzOC/0G80W8TLcC8cuXn7zu95568/9ROPU8d/57d8uFDvA2c/8p1+aunz5wQcfbM7XSKI9y1SSpnAmEHHIUcy99YHv3Hfv2zBZfenjnzj1/IuNZrXpQwsnuSj72cbFqT3bdpfypS8//iSLbTDQ862/96sYGYJt3ydChCRtFtp2NRmVxE0v6ztGLAVAmRVIHDgBQ9KMOKfM81bqcSrVwuNtoVdvNHPZjIpbnHPCKayNWi3P86jk7Xg+ALDaaM1k28vIAaE1tNaeJ9tJ7GmqlVKZTKC15Zw6h2azxTkHIIQgDATEOksJNdYwygAkaeJJr51eAEBpZYxZTDVwgHZgpN1mbWEBtiThnYFKI8Ep5wzOLszOlbr6rHGUEQBpohhjjFMAUSv2PK+9ffFYC0IBIIlTSinnXCnFOaeMXDGaWGeMEYKDLO9vl0ae2lkQ4kBYErc8PwRxIKz9baO6kM0VwJy1iXGaMaGVlSKIooRzKYS4SqF2K42kXzfZvBg0zwTCLDZvuemBB978vu8d2HPjhahpgqCuFOOCMB5rExEqurpufe93wOYf+8O/cI20Bfd9//6nsWtLqa/7uae+NHNytHX2oro4vWftyM1r1qvzl8zxsdZLJz7zRx/FwRPNJ59+/pP/OP3sy3xipp+K20a2FjROv3igOTV36tQpUghveed9U2nrzMTFR/7qr1GtQ2vqrCcYhY3iBgCdRqAaHF4ugImIiykihhhxA9wBFlZ7HAwaOoFTqlFB0gK0ENQkafvm5rIZQAufEe5gExAdZAUV1sZVUGWiysLUhYWZS4yksBFME0jgDGfwBSVGwVk4KwXNhB6cZU7DWWJUNuP7HvclY9RRp51LGvV5AsWpbTYXCBQlmkAFHlOqGUVVyRF4jLQrN6UtUA1oOJtGEaeQFDp1VoM5cAJJGWcCDnCkVO6E05TYxZZwwhjgLFQaBJJS116HszpqORW3d/MkE5wQYqVk1Kp2bqVqNQFLqROCAlZHLehksSKVS9PGAqAId2AW1EhmQQ1c6pIGoGCTyYkxp1o2qlGqBbPUpkQngAkCSa254o51r6ZZf53YTAECypkHa+EI1g9v/+AH3vMjP9S9bbPNBBAsTRLiYKyta3XXe96Nnbsm/uB/JTONQkf3u77vuzrv3AdB0kZrqNDZ7+eLQnb1duz7sR+860c+uLZYWpPSEeexuQpazdlz5/X8QncmDBgZWrfm9h/94N5772hKm5a8Z88dn2DJpp/50Z333Y3Q+8JDnxt99AsAhXVwlsCBWOMS7nNYBdWAUxAEVBOotD4HDyARGjNozEIYSBctXIaJRMitbibVOZjYqRhJnDYbMCmcgo51faEyNQHXrgSmKNFAcvbM8ZPHX65XpyEsqNJxFUiQ1qGbMC2nm7ARkMC04tqMjavExUDSqE7DxXBxdXZCtxacblKiCnkfSGxa96gGEqJbtfnLQCKFCz0C3YSLoZs2roIrxFU0F4BECqLiBoj1BHFaaWVAwJwzzXpzarI1fRnQsKlLaqoxByQurQMJbGTajVQN01pwugkkxEZUOiBBUgNJgSStzwIJSIq0rpvzIqBwcVKbQVKDbnKfEGGT6oxr1QAtfQpioJqtuSnbXCCSwkSwKZFA0pw8f3p2aqJVn6MeRdKAS0CtCLhqVpDEjBEY/WpU/hoMAfEVY+gAaOO4J2CAnJ+9fe+dU+989GMfDXwvrjWDIKMI01Ls/Y734OLYY08/LTP+mpt37HzgW0EBQ9OJ2V7nuWarYaL5iKBEEdO5+cnu6ZaXuDk/C4+BGBYyBTtemWKihXX50j03fMf6n08XWtaxrq2bkaX3vv+BZ19+idaSFx59bMP994EacEsECzxJgbnpS0eefz6uLnQUsoVStn+oV1F95Mixfbtv3f/c/jROwmzghcG2HVtPHT+RqPTcufNDa9ftu/WO1sLk0eOn5ucq2Xxh5/Zt1MUnjx+JoiibC9fp5vj4+VKpNLB549ihFybHx+M4WmCmvzPrnBs7f7azu7/UOXhx9KJSat369ZCBrtZOnDgxMzPTbDbXr1+/bdu2wy89o5RijHmet2Fk/YEDL27fvr1n3bpj+/dXKpXh4eGJiYk0TQGEYSilrNfr1Wo1m81u27atNNCHtHXwheejJL31rW8H4weeezpfLG/ZsUtKwBrY9OL5M9OXJoxKjU67uzvX79p+efzs0aNHKaUAdu/eXe7qYmHwzGMPNxqNOI67uro2b968OjrabDYnJye3b9++YcOGNE1HR0dvuuMOJPHpU6cYY+u3bj124MDs7Kzv+/l8fsvOnZBy/7NPFHKZHfv2gdH6pQunTp1aWFjo6urq6+ubn58vFou9IyMXTh8bGxtrtVoXRtkGrKtUZ6qNendXX6F/zUsvPNvdNbBm7QYW5L5ucQPX9Wwz40CJltwwgFlmKXzZiFtpFOUIBXHUY1wG67duxsDg4//vH6vQm9fRj33wexFwEAdji8WiajRCkHw2Wwk8qBZUKrKiUMxYZ22lgmacturGpjyXy4UlluGozvf29feO7IBmoFzbCBLYveW7fuSDf/uHf3Tky8+2Xtgf7rkBlDqjCYOCNjppRbWR4aFCKOYXZs6fOdrd3xtXpySNKjPnb7755nJ3x2cfeaSrwyOuvjA3893v+7a0lTSqk1948sudnT0jG9bA0fmZS+NjJylxPd2dhBCTNicunKvMTwmmjxx8cfOWjZ7XPTMz/eILT5fLpQMvvZTJ5d/xjm8dP3+cMbZu2zBIdOrESzNTU8PDw93d2yYmJi5PnJ6dHtu6devatWujKDKmMX1pNCutT1OPJIWAUN04f/rw7t27165dKzo7Dz71VG126qYbbzxx4sQTj/zTt33wA7NnT8zNnGtGan7seMfAmslL5ygxMDEIAyNw7tL42fnpqd037IwajbGzJ9O0EqdRLiSbNm0UQuQGupCmtlKZmz6/ffv2devXw7n5+fmzpw/t2rXrtlve+txzz51zrUwmc/H8iZtu3gbGZibPhWF4bP/s+Pj40NCQlFKpum7MNJvN2sLl6qwd7Oss9vbuf+5LnPO1g72+7zdrc5fGz1XmQhXXR8+cKZfLg32dc3OzBw/MDK/rf/G5L3V29r7lLffXF+ayQZYtjgbahshlrr3S2fK1ZjMMUI8ReMonVWhNdDdjsl7f/4Uv+bFhacxCr+7S2PO/9e334OL4/v37HUlvfsc9wa4tKcdUfXooV276VAciXmgEPCwTiiQFtMrJS60YcTpQ6AHzMg5WqyiNCNe1C5ee/fBfNU9erJ2d6s90Vj0Z3n/LnT/4/bBm4x17Bj/Vf/zFlx7+9D9+x003wMISQ8CM1XHS0CreuHsHOImenzl2/GSpGMSNhbg5K1jkB5oiomg5U1+YHReMPPfkI4ViR9/AGuMTd96xD9kcEt2qzB07MHvbrXtLGzag1UIg116+GEloTJxbmDDk+UG3rATnJODyfHjx4f7ypyYjEdPnzhUqVweGBgAS9FsTk6ey2Qy627YhHrd82zfUGfxjDcxcWZ2dryjo2Pd2mGuI92ce/m5J8vlchAELq5Elcnugnfw+af27N0bV6d8knRtGOCm+czsRUQLFy+c6O3KRom5ePF0R1cpl2H9fZ2gCtDQBowTlwY+6920Hjqdn70QRwv1Vm12djYMCYBdJR+E0KxwrnXu3LGpqbF8Pj84ONjXV1y7tlvmxdBQ58mTJzdt2sRYCl1HpkBITAidnr7c2ZnbdttuAIhjaH3h+Mmh/nJ1oTY5cSHji9rC7L333ptds6a9Q3V+Rko5dWnc42TX7fvAmDx06OjRwyMb+pyO0lb9+NFDzGlqFTyJVEFea6t8LT/LGwW9or24FR8LaAtlkCR+GhXhOmClSdz8XHNhwadcp8b3M7U4qlCdvfPW2pnRuFKd1/qt7/teSK5BO3JdcNZS2zKxDIM4SVxqQTkY11ZVXcxyQXVmDrWmECLI+E4rZlzZCzIG86Pj8fjkwrGzZ774HJtpAgLOYc3Ajjv2rNkwfPDJL2GhBUuSOLVgHvU7C+Wo1oQ1oMT3Q8qDXKnTgksvEL735JNPPPTZh8rljoFNI1EUdXd333DDzq7usoOZmb6UxjXENRdXw2LW2LRWr4BY6AQUcdxqtRrGatK2J7UaxpgkSTKZTEdHx+aNW44ePtysNzwh20a1wPMpCOo1ZDOjp08de/lAs14bGujfvHGkp6sTVheLxX379jnnLly4MDM13VEs9HZ31SoLN96wSyfxmsGBNI7+/Ld/67nnnrvhhhvQbE5MTFSr1WazOX15MmrWZy5fbtUWoGLAIm4BJgwEcaptEzBGGZVm/KCns2uof6C73IlM0I468Rgd6uvdvnnTuqFBSUltfs6pFNJbu3bt5PSUtVb6XqvVat9A4ywT3BEgidGow/eiVvPQkcMtFSc2HT13plqvREnLEYuo4RZmEchao+qHXqNVp5KBE7TqqTWpNZPTs4Nr1m/bdcP4xYsL1crU7AyIA3cgZrHqELEgi2WU7VIZLfeVxofX2YHbZaerMc5YwoRrNEmYwdwCEoWFFkFDJy1Ra81cmnx5/3PSE4rxXKaU1G0m7Czv2IHA++LDD5WYLK/fgL4BOEHR8gkQK6qUlFITkjiSWAPuYb5q68lgplifrYP7KBVTj87W6/1e4BLTEWR3/vAPLcxWDtWf001Ds4FrxEgAHmB+ZuTefX//T58c0NJ+fj/9wLv9bEcKalWUdYGp6dOnz9Zq1dHDR+65577JasTz/ZGVseG33HFvFMcHDx5Eyr2wY2Ghdf7CZe7JQl7eeOONTz7x+Xw+D6C7u3vt+rWnR0+dHx+TUg4NDcVpwoTcffOezz388OP/8M+Dg4MnTpy4+eZ9Uuampipvfvvmd3St+eu//tvKQgQrkStvHNn27LPPPvHYU+VyeWpy/oYbbpqZmZ+cnFbKSCltsVSLLescvOmWux97/JFcR3ct1pV6nGhy5tyF/v7+uXpE/ewHfuQnHv7MQwnhh0+MFTvX9vYNEkJGx86fOHqmq9x1efxifaHiyWDbnj2II0ZRbzUPPfnkzMyM9PjebTcfOHBAK5q03NT0nC/Hi+uHUa2qWJnUnDszVigU+nsGomoyduoCuzB95PTJt7ztHR3F0vGz5188dKzefN5ae8stOwA8++yzX/zys9Za51yr1Vq/fZfwvK58cWZ6cnz28q59Nz32pae6urqMs4VCAWFQ02r37bc9/+L+v/nzjw+sGbIG63fszOYLJy9M7lu3lQblF/a/JHJhmtaknwVJoyTxvUzbW56YVDJpYZV1grIrnkK7GBvprKX0itjV7dCwZd6uZLMDtNGCceccIRRty3acjh84sP/DH0ZcP2Nq9WatO6Y+pTNpszo3vzHfrbT1NChY18AAbKpqNdeKtuzYiXwHbGIaMfI+iMiFWcp5pVrlnHcVSsgUARqCzVyY6Ch122wWlZmpetXLZQp+tlarSkNBRQzb5MTahIVZ1i4lmsuis1yQSaG3K5ienzhyakgjTjWRPucCUWVk7ToN0jU0sLZvsHPdiF+r1JXN9A7nutaU+tZ3C1Hu3zBTTToHRrLZ7OzsrHRk3cahcu8a/fLLQRAUi8Xe3l7n3MzMTBzHxhiZzY5s7wyCAEHhvnd+x4EDB3im9Kb73lUsFp1zN99+b9QC5bm3v+uBXC4HEiKKOjfseEuu+8L4mDHmvd/5vjAMg/PTpVIhjuPZ6Vq5Z93mnXt1TPMDIzfdaji1QSG/eddeJwNl40rkegbW9wyNoNiz7ebbW62WpuSmW28OOjsBmunobzRahnqU8kIxH0UJrAP3OvsGG4ktdJXLA2vLxZLf1b0poafPnDp/aT6bLeVK/UCADNu8Y08cxyLMK4iWYttu2JfPFyemJu+7/1sJZ9nu7vveWhwbG+t0rlgsdvb0Uj/YlVDnXBy3KKVKqeH167LFEqw+f+YUY6xYLFKRl1I659asXXtxfNxYmy9133XXfZcvT1UqFcrZ9p03VuarmzbtlvmuNX6hWk/L3V0yyLf9S5TSRKWE CU6FxzwHJEnieRkHpMoyTjicdRqGGGMoIc5RaykXDFikchSrjH+t75MDIIQAIHSp4GwQoNk6P3pm/PjxPFHUd36SiBiB7/UGorurK2gpp2MCQajdtHEdmtXq/JxWyfqRDQCgaYaHUATGRs3o8vTMQLYkCdKZyuzffCoX+BnLapZQX0Y+RW+5e8PayKix8+NZX9am5/RnH6teng6lp4kxkpNyByRJbERgZKk42D+QHK2cOH1qSMU05Ith+Z0de9/zTtAWJIOhcCZbCHfv3p2muO0t76ZS2jQNZQdP053rdpokWbfTW/SrM3bjm/oA1ObnERQIY51eOY7jMJuFc21HRdpqyULnnjcPmCRhnIMxWDuye6D9VHrKVMcxqDScMeplerObSn1pmga5LIBb7nkPtAZjIBZgW3s3USoADG/f64wigu/qGQEMGFPNpggClSrAW7v1llbUDINMo1YDDWBs1/qtXSDr2kGDRmttEIQ2VZ3Dm3PdazzfA+MA6gvV8siO8sZt0BqcmiQ2qWVBZuSWN89NT5W7+wAC4woju+DooFLgTNcbMFk/lx3oE7l8Hp4EAIPhwS0gBJ4AoOp1kc3CEoAO9m1njMH3t5Q2QOtmtSqC8rr13eAMgO+S/u7cuo2FNreKXcVAFhFTiNzOHbdAcFjqtNbGeTILykEQtVSi0kIhk/W4BQArBQBDAMYI2tXhmADAKHFWK20dqJQ844tX6tmcAJQyAKBLaSCUIpNxxppmw+OkJKUhNK81qzV1DO2MpJ52mnJmoYbW9GNhoVlbIESU+npAAUIgfTgFZRLP61i3pjFX8Y0TzcYn//KvPM4kYx2DfXXuhnduxfrBQROPbN2cnLzgUXL29JlDv/8HrVTBcW1M/2D/mt3bUchZSgU0dKO3u/MCI5VmFToNRJjAEWeQxPAIJHU6Io4jTRFmKBVSeACv12qe50nf4z4AMM8DACadcwS07fDLFrrBmDWGSk/AA5UArDHWWuEXatV6vlCYq1QYY5lMxhiTyQbt96FzNlImFwgwopVzzgkvH3iuXqsppTrK5WasMlnfGtNotbjwAt9TaZzESS6fgzMgBNQDLPMyoJ7wgzhOfF8EQYd2KpPvAJyjxBpbr9eKxZKlYFwyD4BrxEle+l4m55yFQ7MZZUtdSmvBhYITEETSZrMpNZFcUj/v4FmQlop96hljfJmFsdyncMw0m7nOAQCwtt0TIDOu0SCwkFz4GTiKRINxFnbAERgDSsG8TCkDC1CLZtSo1bI9PZ7IwhjEKWARBF6QW6wSyKRrRUR4TlkRBDZOUxP72WzgiyAQcEgTZWzLQYVhBkDcqHlcEE4BCqV0qnmQIZRJSQHaarWstdls9lVks4MjIHBOGS0IBWWghFIUwzCbJogSmyaZ2EpKpaSGc6QJZcRxq0hKsn40NWuSmAdBYV2v4dY6LQSHtRCsuHvbd/3cT/R5mYtHjg7kSzRJp6cud/V08kwwmzR6b70NlEDKBx54gDaUW5if0S2X9Ynwu4fXI2VYM4Sdm1PKJuNGjx/yVJULxbNwEAxxTGCNU4IAxKLedA6gDoKBCZhUxVGjaUtdfbl8Nm42m0nk+761VggBQkApIYAzktO2y7dRXTDGFDo6OEVtYS6bzSZJQinlIswXck9+/rEgCG657bal+2bnpqeF8PKFQi6fq1cWcsUigLjZbDXq+VwhkH4uV4CDVQaOmFTns0WAwsFZm8vl4RysA6VpvRHHrXxnJ4xNk9ho27I2DHMwtlafK5RKcashhCgWc4BxJm00oiAImBD5fAYwAJKo6XleNhsAtl6tdpTLzuq5+Uq5o5TNZpRRzaiZzxctUGlUPZkhhBJGjAUDkkbDy+UYY3CI5+f9UgFWR9PzQXcXyQSLA2Jr4QyEZxoxCxmUNSpmQhilGKWgFL6EH2TTBM7aSoX6ElRAiHRmSnaWwDkaVWRzRFAwSx1gYuK0nwkA7ZLEGjjnpM/hMaQxkOh6jQNECugUhIAL14qRkERpwoTMZMPw1bPxOQBjDGUchAjfh7ZtN722RsOlOrHGcms9R4R1KjWWGAJQ6bVgU+sAaKU4ZZYx6stEUAfpYCnlTnLR1bHu/vtwefrxD/2pnllY29s7NTOZWuNCqTk3n3skjeKsZb3ZTBDbuYXZKGDF/r7phdpP/cqvYsNWSAnOKmmS8/MUBlR4gifOKO6gEwA6TZnnHX3h2elLFxqBCXK+TKzROrGWUMlEuO+WO8IwfOzhh51zYRhu2LBheno6CIKde/dePnfuyJEjb333u88fP3Ts2DEAxWJxZGSkUCgcf/nAyMhIeWAAWuva3NGjRy+Pnc5ms8cE1q1b55w7cuRIrVbjnBcKhU2bNu1//vlt23ZQSo8dO2aMAUhvb++2m24aO3Hi9OnTmzdtXbNpE2wCpcfOjU5NTW3auP7gSwe6ezq33XzTpXOn5hdmt23b9qUvPm2cDTK5OE327t1HKU6fOnbjTbt0K744eYlSbq0eHT3XajVKpTLn1Bh37txob29/EHiNRisIAgrPEdx4443apIcOHbr3vvuU0c8//3y90br3bfdL4Z84fKCQL2/avEUwFkdRyOmRowcG+/t7BgYmz50YH7+w97Z9EPTs6LHppyejKOrsKI6MrO/YsO7ciy8eOHRCZkr5UufO7dtLAwMAXnjmCwvzcypO1q9bm8uEExMTUbMeRdFNN91Yma/MzM14vgiyQWe5+9z5sZ6u3o27doLKJx59OPAzxpjb77r75PHj4xMTUZQEQbB968bjxw5v3rJhYGTk/Nnjp0+cBlAqlfbdeScSPPfMMzPzC56fvenmPb2Z4TRKEmVy+dI1HkQOgLeHgCAgBJzBARSa0kQw5XmU0wDUkwapci7WxnLKKBOxihJHoCBZ4HuZmrILc/PhmkEDmoICYMITOgWlSOJW0jo/diZJm8qYpk507HmeZyOFVuzJ8OLEZLPekIUgct7Rwy8Xy93wJSQFs9rarAwAiMTAIKo3UtgYBmEA2Hawz/D6tdmcODY5umnTSIH7Rw4e6unoHBoaynj+wtyFpx/ZPzwwsGXLltnZ2VKOTJ65tP+549vWdIS2Ub98Gq3pC8eezxGyb9++gwcPHnl2bM+ePY3JM+jNwuZg1JFnvzg5Ofnee++u1+vHjx8OTNU515q+sGVkREgWRRFpXZZqttNP9+/fn2F84+aNlUot8DVMozZxBvXp4y9MrxkqwxqEYYD63PmjbDA7P3GcJ2UMFX1dWbhwnK3vjubGdtywq6PUeXbs3Ojhp/sH+saOPbdn39Zch3/24LlGo2WMWtPZve0te2uz81LyNNULF47tWNs1tGbwwEsvax1t3TR86NChU88/XuosseYkeEtNTzYvnzHaXjr+wvCOG0h9UpmWdANwMgyhGwuExQeOPLNNbTl3brSzXAIa4GJq5lwuH952281Tly899/xjmyoj1fmFbdv6ttx42+x8VQYaydTExYszs2du2Ll9cHDQGXPs6GFK63fcudP3JYr5qceP53NueMPQ0WPHVDpXKAaVyjkEG9OZ8Ubt/I5ttz/5xaemL3WeG31peMP6cnnN/Py8J+KujmDm0oXLF84uLMzt2rq9XC4//+L+5578fKMVcRHcc9edfpB1jCOJ0yTOFTtfXTYDUEpJIUHglCKEgjLFWd2T1KTW6siYVFvhjOGcc88kijIex9Bg0PBkKGSoK7GernixJj6v6WbIAwYBq6Ec8uWf+8X/BGvg++1BD0BhAC5O/d3fv/D5p8YvT3YP9L33B7676023QaVQDmuHUZ1Hbx/hvBXHJd9nmkChNreQUhcTi1IRQCA9OJcZGiTCzhx5LlcsFEpdlS9+sVKtNyoLHsfWTSNpa27H3vshZW9pEJS2alNrBzoe/9w/jIyMZDx79uVnmtXJt3/v90KpPXff8uBf/qVTNWqbTtWACCaeOH/illtuCQY6grqYnw4nzp9I03Tjxo2Duzai1UAc6ziOatMqmp+8ePr22+4sDPcVkjI8Lxk/NX7u2Du+5V2PPvpo69LZcN0wbLOnq2Diis9MT0emNn/pmScf9QMpSCo869F03ZZhhNk1aeVLX36mt5zxqEXShCNxfWH9muFarXLp4tj0xLlt23bk1w75uULWY1mPIRcQHXvOZkthjpsoavQW+mpTGvOXx44fLIV0YHD47Kkjw9u3CBNneBbUQLfAGc96N92x9xMf/ejJUSMo2b73BlgNohg3nk/9/s61WXF5aiwb8tHTl8z89MXZ2WJnz549e+DRbF5o05yYGjszeuQtb77LkVa9Of3Sy18mxN2y52aLRqFQKK3rVYefY0btGBn5zIMPD53qvXTpUrmcyeZEoz7rXBRFC329xcJAT1c5i1zu5PGDvvAlZx3FfP+m9RDC4yxRyYZ1w8dOnjly6OVMvrRxy1Z4wtcazoBc64XhFIBzUko4WKWoFHCYvnSpe91wLROy0GvVawXKonozx7y52anhwaEorVhLDBPZQunwiwd33nO/DPN+1TRPjnXt2CV7ir6G4NSHhRLT//jZZ/76k10+Hxs/myuXkAkWGhGD55zr6+/ZvWVzZWKqFGQ5pSpOTjz2+S8++5zWjuSKP/brvwoCBwjCmAaIgMHc7Gw9jW/avRNxDBGAtpNPaLMVEy5AGBz8INPf3dfb3ZXxSZo0g4xfvTReGBlBlEJZLllPT0+xWHz66afTNF2/ZePho4emT5/o3r7dTk1RThyx2io/9EAsnPZDb25htksncBrUeYFUJl2ozg/ZxDVrTz/99M6dOxMV+xk/kwurjUoXMZActcq582cpJ6fOnHTEHj56aN/wEODqlRlHLWGk3qjefMvNcavx/PPP9vX1xbVKEHqwGtX5KGllMkEY+s45EArCmlGsjdu8c9fmrTsvX774wv6X7s5mskFudn4hCLPgQmlbnZv94oP/VK/W7r//fm2VSWJErcmL47lC/szJE5TSxtkzkjnqNJxBEoFnQTiAu99yz+cfe/Rd734HrAOXMDqKki2be1GrWZU26i1HmSW0u69324176lEM4QCdK2be+vZ7a9WF0VMnP//5x8odRSbJvtv2qiRl3WXt9KnRU0dOnPCCzK7d2/xCacOmzU8//ezg4OC69SMAdY5I3zPOVqvVwsAgAok4ppQ659I0jeMYcQwhrLUAhoaGegfWXLhwcWz8EhjfXe7mYRi3Wn7mWu35Ks/2YgIGQfdAf56zX/nTP1Zz8xfOnGrOzjQnLtlqjZ8bPXfmbCcLLFiUGlWPLp6/tDNXyuQ75iZrp59+vvi7H0CrVcwHEWzSbHmK1y5OXXj5yLRLs52FC2fPVqyj0i8EndrZXGchMbqrs7NRmWvU6hzEVJrVcxMZPzsxPtWOCI+SKONloICFKiozY2fP80JGFgsQElQ4rYigAHVMlDu7LZiKUw06M7OQtBJD0pGNwx39Qy8dO6kOHvE8b926dYpJkSsWewd6hzdcunQpUrZraHiyUj/76OfTNC309GfK3Qnhzx86mj17PgzDoY1bzp49W33yS81m0/O8rdt3GWNGR0e/+LnPG6O1YzG4VyhXY9U1NDwxW5l77AmtbS6Xq9aj/vWbOvr7FZMzMzOXR8/1jYxYLyuypYZFUCyzMFfMF4e37DJG1VJ7aaH+/PMvEkIpYx2Dawq9Q7nOwSce/aJSSgSlTLn30NHRmZmZMAzDjh7NMlDw8t0JkX5CZL7sG7L3hp0HXnhhYrbi+34zJRcvz3rZ0tZdu7U2J06dOTt+ebrSdPNRI3paG7dj901+sQzOhMh1lPsZy0BzMB9Jy7ng0OFRfmw0X8gG2a6urrVheHFqqhofOG4JrOU93V3jF6cvTYyrOKrX1frhYQDN1vTLh08lUbyhFgmRG1rbPbxu5LnnXpiebpTXlYeGNo6OTigte9dsgTEdHf2MZ3t6hy9OzJ0be7zVag0PrYkiWx7oLBQKx48fferzT0kp56u1G3ffNHpuLIr1QrVOCOPCU81IZHOyXdfqGjYTYHG+NALC6KJ9A/C7utBRluvd1ptvhlWwGnOzOHb8I//lv2G2QYmQ3NMGE2MXIfx1mzePnR47d+wQGjUIAUgLSCmgYRMVCB7AaaMSq/+fX/5lsWmHG70MwUwOZw+9XGnUA8YzvgipcNPzmVocNghr1eAIrGGU2XY/y4QLTx2uV6qx8LbfchMoBQjhEs7B6SBfWr9xW5ApCeFv3LzT1uMgCFpEF4a2bu5Yc/78+Xq93tnZWeruHg66yp2dXqm84/bOjkuXgr7NN+b7FxYWxsbGitns1q1buRes3Xmb53mtVksEwaat21hpKEkSmSTd3d0dQ2sBqKBrdnZWCFEsFkudnRtFh9fZe8PQ9jOnT8dx7BwpFot+FA0PD0vf79qAs2fPikIJokN0er2bmqTQP7iNBj29YTZcH3Y1GrXywMDmJhW+x7nM5fMdXV1MZnbdef/4hQmlVH9/f8fatSbspYUpQkhvGIY9AwiC4Z13+F0bnJD9m/c2qxVveMPaWFBKO3s61yDjlUpDYW9u3RZQvs7rMsZ1rRNJrOvNlmRMZnpBQyhXLA5vGjG57CAcYCWIvPHme2q1CqMkkwmyQcjKPVt30EarpSlNnSkU1xCZ6+7yVOIBlg3RrnIHAMY6GCcmVUx29A+VC4VS0N23aauQUsIVCx0bdu4mhUIJsgdxvG7Dnnx5475b+iqVysLCAmNsZMumMHO8u6cz6OykXrAwu+B53gDQt3lLODldq7fCYmcmWyx3dolsDqBUvEoE6avknmitnXOMUGhHtCbEgllAQyvML3zoAz/iTcyL1MYejTxey8j/8Du/i/GZP/yVX89K/973f9fQT3yw4RJk8hkQ0khO/9GHH//Qh7LEtJieaCz8yh//KTbugFdCNoSMDn/0I4//7kc6ZaBz4v0f+L7T+w8eeOZ5lpKKz3/0wb/BcK/xQgtGZiLuBY/84s+//PyzVV/++sMPgRBHKPE8aA3hYOOIKka5bA9yGwqeb2G0oAxiZS60dqnWVgpOwbVLOZGAjVVKiAOox4V2NoqaubAA2FYSh54PUANFwQmcgUvTWAiPk8XXmoFJ09SXIQFpRs1MkGlvj5Io8ILFYYnRhFEGYYFmq5oLswTaOcMJS3WcJEkuk1NOO0IImIGlkAZOgluAgDg4ujR4b8Ut3/fbfzZajWyYNc4wwrSKPc5hHYyCZCZJFi3rxjhKnCPWgAsJ0MUcEM5g4TQIQxopGQpogC8FQCQJPLEY2kYcmi14EkI0atUwCKiUgHNKEeKcMYQy8OUK3xbWIlXwAoBD67bBF6mClABcHBPft1FEg2DxQoKDMhAD3VJpU2Sz0KotreAcjIGQiJUxYEEIygFijKWckVfkQdJlBrd1FAcwzrkQlDMqOQl8+D4kV0RDOpRynf29zui00fCt82Gbc7PHnvo8dmzqHxk0PH30sX+GS7IZ38IoOCTNCklVyKo26l8zEOZzv/Hf/+sv/dSPx1MTYA7OKE5KXZ2pVtPzc+BMSmGSVFrnUYqkCU6cjZEmPBPi2PETh46kabrv7rvACDzPUQZQcAkI8FDQTGycAoPzwDJwHuX5VkI1PINAw0ucqEaGkBwXhUYMA4+QXD1xiROWhJwXwbIGQSNCGHYbeAqe9EqRYQZelLLUSYPAIHA0A5LR8Ay8RkJT7TNRtJCJFQaBgTAQqRPSy0eGGIgUnLJAOy9x1IKGYclAOASJFgaeQRBmug0CQnJA1iETK27gxYoY8FgR5ZgDr0WqFikF6vlZB65BFWgQ5g1oIzIGlPCwEVPDvNgFBkFCMu3WRlZGijsaKsjY8EhTyzwiWKwBgkQDBDIUAJR2y0nVSXuOXUtBOcAhQ4gA4EGmpDVLmlrHIDwEyxgXgGZAApAAVgIZ0BxkASRwhqVOgkpQAS8EOMCJzIBwGuZAuNUk0gTcA+GV+RpkFl4O8Bx8lTgQD8wDJCDgZ1kmDyZBGAgHESp9lbijRTZzzq21xl0VZlqZq+nYwDpQ5jwfkoHaHbu2B5SGlHjOkjTlTr+4/zkgfdO9d1Wr05cvnD3z0MPQxoflTsMTmqKeRPV6/fL58wHI9o1bN23c7Pd2g1NIKbhntSWUQvKIaMUJ8TjzWCtuQhAQk7ZaglFo+w8f/4vmXEVK+Z4HvgOtFgilUqpIAUhT5cAMhCNCg4MIpEBK4BDKsO0fYoAkPOuFBOBAxsu06xP4zJOEh1zAwSPUWRTCDAWMsiZ1HPCYZIAgHrOUAhIk4B4HrIbTCD0RcCoIGCAp8oHXzpZtb6GWMsAqzQCPgAHWLKbEEoBoUFCPewy07bJioBQIRMCAjPAoIBlrl2r1GM8Fnlj6LTo1pO1iAxgIA5yD9LkDImWMA+MiTo0DmJBSeg5gjHMGycEpJYAQAFmqEtXODGcW7VlICXggwAHRLuvh4AkQGGMZpzL0uOeD8XaCK5WiXQ1Caxcru1TEhIHAMCp85thiIn1itHYWgqRag0JbSz0W5NtFKVDs7DIQVOQcPPAALDSGAh5kACJBOCCW5mKnlDHxanMn8OVEAMa5Nto4QxgjhBCDYntGCIqlokE2Hj0VBoJZnQ+8xBoTxaVSOHFxbPzJR4f27d3ymeHR8xee/OSnuwfW5vfugTKgwhe8q1AIGbW1Wke5870//BMYWotSF6ARp0yZVrWel0IWeZ2ahnAqKxsto6WAT0FtGEgkavaRL5585oWQibve+jas32CTuP2qFUIAMJZSUAvCqE/b41rfhwViLT3qtGGCLw0HEDealHHBGaHMaOXzdl4ddNRiQWiTmHs+SNvjT2BBjSaMh+03qXUwFpSA0IACBov1Owh0ZHjArmRVEMBBmoRR6ZkUWnM/4IBSTlAiCYFGyCiMJcSaZov5HpxjnIEwTpDGSvrCpgmXHNoADCbm8OHg0oRJL6SatMuSOBRCCqcYYe343qwvOWlPJm2odZxSY0yapr7nEXA4MAaVWCEpiJWhNVa3820lcw4GhBhYypY0DquMNZxySaR2KSMB0I6bgHEGllDGrDWgjAriSWEAENj2dLpMLypaVhFCuOQExsAwCQPFOBxMe6BPKRUibKSGM0kdBOdc8raeYwwYpdY55xYTvR0FHNxiX7uGzYvhSx4AzjiWS6swqEYqfIlEQ2jfxbXTxz/9e3848+xLXa2omC0YpUzU6Ogp1ObnH//nf/7gW+55+7vf+fH//YnxE2ce+cTffueOm2A0OHWOXK7Xs61obUfv+MTkcx/6OAYGJ5hIGIZ7iqye+h3lVhxVk1hRprLhRdUUDn5XF5xWs7Oi0KNOnvnkh/4X0dpkwxu///2whpZKIM5aQgVM6jxPWECZlDNOgDTVknBQgHHAEjg4B2viRsPP5/0gWAwzgGOcAy6p1rxczvN9pAk1Bs4iSdtKHpKYSGlaTdZW8oxZzJm2BqAgBBZpI5Y5f7H+nbaL9W4kd0nCfQE4Lj3VbDLnAdSZFM4DBXT7VBZJyoQAZbDWRDEYZTIgzsAxKjic1UnEWcg5hbO61eJhCFhiDRiFsTAGQkApCF+lVkguGJQygjNG2u57yxjzJCeExlGTgQnfF+24S6cJccakhHBCKABtNaVt0WCjKAqCgFMuKANoYhNPeoBNVco5J4RTQpVTFIRRYmGttZRxbTRnXOtUCk7bmf9GCSbaM7WnJpZMtqtHWJAojTIyaHPPOB1IH4DRTrcnZleOC0qZAOCssc5xTgFotxwS9krZTNA+3TX1OxzA8xJVBRBMVqb/6W///s8/7JJmF+B8Mk9TY9JiGJJ6XI40mZ098bGPbfmxnx4+fHrmhQOnnn3xy7/5O3f87M8gakTWqHJXI6/PxvAG179wfFSdGa8SVzdpffPmTWvXznm+l8noxnwm1zdvzrfKpUSr7oFysxVn+oYwdumzH/34pWNHi7397/uVXzLFPMvmQKlZlLgw0JIJAmSY1248kXyxRxIAdJGXlPrF4tIvvGo47BUKS2ve4sjJX7L++D4Alsm86oFtyIIPgIQMACQFAC4BkCBYrlsjcrl2+SIZeouHiaWnsXwtSploi1sq/HDpWMYzBaCtGWBxHYAUwKKesfyn8BabJwQDsHg22Pap4agfZBZFbvsowgFIcWUsJejiOoXNBt6KOojUo4sxa1L4i7sAkntL+4Mx6gDJOABfLKsBtC0i22AsgxXISEEWy9xQusQ/wRfXmGArDrzCXr5UNuqVMXTXqaeBuWqzM8w0vvD0xBeePPbwg2pu0iDiGRlrBQBN7XMRBMF8s94iOj+05n0/9wsYWPPoRz7+4EMPdfb1fc8PfP/G738fkgSTl2EAUFCBJE2jFjiT2QzCHIpFMzHGOJtbmC3v3ILZ6WatYo2qVeYHbr8bp0Y/+4m/eeyfP9tX6Lrr279t9wffx/t72/Grxhj2qt1zFd/EuB6bFSCT9M/+7S+c+9xjg2kykPXmFqbAbZDNGaVp4pgjknFFXcupJqP5oZHv+b3fx+zch/7g9+aqtWqzPji45id/87+jWIDgEHRxDj9KwDjA0IghODIcVGlinFGCCKQWEZBYHD/7F7/xG4dPn8739+y59677f/iHMTAAvhgmRQihryYpV/HNjOtUh4GDTXV08749POTU53P1KmOskC+1Wi1jnOd5jIkoSpyxofA4yOzM5Y//ws+jt/Qj/+k/ZLJeVrAwUX/yY/8GL7yMmTkQQDD4BKGEpCAaWQ8hB3NNYjQYZRIOmJzFXPOFX/7N//3zv7Rw7vJQ79A9b7v//u/+bvR2gjilVDunv01la621X5t031V8A+B6NUKrtlUihDTTT/30z57//BMDQUCtstZo56ijPveJsWkUc86JxILT04w0BNm4ffsP/MdfhuP/8Mu/duHwyayXqTSau97ypn3f+o7cLTegowAA2izWfvU5VOqcJgCIwMmx6SOnHvrwJ1ikLp2fCDsK3/VjP9rzvd8GAfgcXGo4xlhb2VjFKq7B9WqEJrBQ9Ywh0//4mb/7rf9RdK4yNRUEARNeo9FKoySQXuj5sNZAG0lMJoiZuzw5PTIy8kM/+TPYdxsefeojv/8HVHrjc7Oxx4e2bl6zZVP3YP/IyKbSpo1gDiqtXJ5Gqs8cOjx19sKJ/S/XZytZP2zF0Z4773zHD/0gBrpRyCL0wCkoWyyfBgCw1q4qG6tYietXvNVQrQIoouSpX/61Jz71aWr0hvUbL0/PMOnl8oW1Q8P5MBg9eXLs3Omi74VwaaOxafPWU+NjxvO//6d+NLxlD0rF5/7mb08dPXHx5DmukBehM0gTlTLwct44K1qqyP365LxOUueL/GB/acv6ve9+a3nrhmBkrWFMARG0B88DZaDWWmMMAM45IcQ5tyqqV9HGddiMJrQPeCpCanDg0B//2n9hqTl7fqxnaO323Tfecffdmdtvh9ZHP/axhz79d3mlM7VKj+fPTk0HpVKa8U5XZkbefNs93/6ertvehEjhpWPPfPYLZ18+rpUyjFWTqCWYAwJHSWwKQWZwzfCu22/p27UNO0bQ2wGfxsCCiwnxABJACGcDMOecc27ZoJGmqVydUnsVAK7P5gRggJdGxAKN5gt/8YkTh47su/22Tfe+FUGIjA9rYS0ajTMPPvipP/mf5epCP5dUmVaSaMYaHluQiANZ6um+//5v2bDvTegdAGW4fKkxeTFhtGFdYkycqJHNm8JSBzq7QAiEBKWgAKWgxAAa1Cya9954Qe9VfDPhOqNAzDZahWzoA0gSWKDZQqWG7l5wBkrACayGs9AG1cbzv/u7J//h05lmgxrHpHRSxszViYs4jRnhvm8Nunv7brnzznVbN4t8BmHYtCRzww1gFlIY4hzhsdMwyPJwsRaCo2BoExoAX2XzKq6L681+mQ/DdjBCHCcZKZDPIZMDoeC0laTclwRCxBEYBSGNSr1AfSQ1JSg83rIqjhUTMmOJU7HneAtm7NSJC2dHKYjnuMzlN9x0y9t/YRg9HVA2ItpJaUlIOElAZTunhFAABkixGGGzilVcB9ereOsTKAMFhIU8YJEaEAJnHaeOyxhgIMKTSNSFJ548fvBgrzFMSpKRMSf1RpNY0sGYcFREENyEociGwlpLlQ0NcZEdP3kGlsFSpFp6XIOatjQGte35vR3g0PaoulU2r+Ir4bUr3gJwSJqxzPqqPSeIpNQxAArA4kw5CtZAq5ceedQ1Gwsm4SFzglhrpRfkiFdQFK0kR/y4pqJYU+pSo4kDd7SeqMLWzegowRGIQBIuHeFKC0nRnn3HLbpwiINszzfMXhE0tYpVrMBry2YHWOQyvqHQsE0TcRCfyDhVVkpCWWojSRyUwrET5198MYgTMArOWnFKnClkska76UbDp9T3eKPVdIZJ4VHKBWU+5RFFxaSIGpACToIJaCK5f1Xxx0XuWji7tL5qYF7Fa+K686Y4AKCwBqlkvJ3aEvgiddaBFKjwoWDsCw8/HDZaRW0VgS88JKkBIRk2mdZoX7jn9lvXrx8+evDQ5Oj5Vq1uW8oyEpH0Yhx35HxkPHABzwOl1hhKmXWLaYqvFMOrcnkV18d12UwAYtM0YnJxIklllGASznECpVNQgonJf3roc/1hRsU6rs7l/TDDZUyJYrzK2PDO7bf93E+ir6en0UC1oV84+Mhf/93ZQwdDKcrdnY00hrMQvD3hmYYTS5MwtbGkaywGwXPQVdV5FdfBdV/cFCDUk4GE5GAMjDEfoB6Vca3paQorUOx5y/t/cGZozQnOZLFk4kSDaCbOz9Y27b3zA//uP6JrLbw8unoxMMC/5b5WR16HoUsUj5TUGoIv5onGDUKNBbTVyxdnix9KwUm79McqVvHa+EqyGYCjhICtmPE3SZJsLgcDV2sQP3vPD//rnbfeefSxR47/1Z/XmvMszCeB7Fq3dsudb0JXH7KlyKWCUp7hsHW/oyykH7ZMq5UKCyQpKIEUMvQdoRbWWt2uWdPOm6HL06yuYhVfCV/FfIMExBPtysFdO7a9ebBr3841D/3t3xw5ccZ6mfc88N7d738/JE9Uwn0PTsFSJK4nW5pI4GkeGyuEB9KeJGDxfNpqIa5NK1/FKl4n3jCbLSA9L45jSRn1PVi4ao1QjmI+uOfu9wz3DB88UWlGG26/FZKDMy6yBlalEWcMlnV29KSpNaAyDOvWgTJID9q2e4VzV+YKWMUq3ij+JbLZAtL3TKKos6CUFPMwDmkD3Irt22/etNVpQoJsq5kS6lMGB5omJgw9SC9T7moSsmAMY6yWJFApSAACo1IqveUIz6/TPMyr+MbGG5CDS7Pat5eES2GxNFE6Iwj9hAtHRE1ZhDlHhMxmKGORMgCY54NSeJKUi2Kgt17MLvg801lWcdKu8OIs2ilW19B41Sq3itePf4ls1s7AOs445UxrHTVbvpTClx7LAsgFnlVgDNaACQSCGUB6gYMljAbr1+z97m8j1XqqVGHzFhGEgAOBo+2CeMS9YqLPdqzIKlbxFfGaMXSv9MktW3+X9zDGSLaYMB5FUeAHJk2ZkNBtVzjqsfNCotuMtCogjloDlcI5GAflkM0hjREGcZIKP2wzmS57tgGQxUo5WDzlKlbxmnjDbF75zVLVsqX15ekLV3znCAxZqjgDy2DgNJyFBRwHoaAElDpQs3Qccysu066aAwCWgq6yeRXXwWtrGmQFbZfe/u1KIeTKBmCJ4nSpcO5VcCAEbMlZvVjokixbsgHXlsX02sRrd/U1vkbzMK/iGxtvWG9uS+JX9WgYurgDWSlc3Qpx2/7+GqlPrppoluLq14J7tU6yilW8Gt4Am5flKVmaFNZdvWyrIgagBO2ihFfR+op4XRHYSe1yGvZVPeRa2byKVXxlvA7PdhtL8pKQJXl59XLlzsvqddslvvLwKwrMor5B233g1TUJ9wq1ZhWreG28cQude/UlceDEOli7JKTbstaBknZ1wyujRTiyvHqNnWQVq/iX43psXmmcePWvVwpOZ2EtgWMUIIvmDQAWhoKAAIQaYPnDAG+R7stFkFdcdRWreOP4KmIiXjWmvp1rvWQbXpa+dkXp7pUfrNDC28srh5Er66uRG6t4PXhte/Nr4Xq7tyd9edUdrwz1lrezq82Aiw165cFL1u5V5XkV18cbZ/MqVvF/K1bf4av4xsEqm1fxjYNVNq/iGwerbF7FNw7+P3gxcQ4e3NMVAAAAAElFTkSuQmCC"
+            alt="DGETI, Dirección General de Educación Tecnológica Industrial y de Servicios"
+        /></span>
+        <div class="ttl">
+          <h1>EduVideo <small>DEMO · DD644</small></h1>
+          <p>Evaluación pedagógica de videos didácticos de matemáticas · Educación media superior</p>
+        </div>
+        <nav role="tablist" aria-label="Secciones">
+          <button role="tab" data-t="ev">Evaluador</button
+          ><button role="tab" data-t="res">Resultados</button
+          ><button role="tab" data-t="cat">Catálogo</button
+          ><button role="tab" data-t="est">Estadísticas</button
+          ><button role="tab" data-t="mod">Moderación</button
+          ><button role="tab" data-t="rub">Rúbrica</button
+          ><button role="tab" data-t="his">Datos y CSV</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="aviso" class="note" role="status" hidden></div>
+
+      <section id="ev">
+        <div class="note">
+          <b>Cómo usarlo:</b> elija si evalúa como docente o estudiante, capture
+          los datos del video y califique con la escala
+          <b>1 = total desacuerdo · 2 = desacuerdo · 3 = de acuerdo · 4 = muy de acuerdo</b>.
+          Pase el cursor sobre cada número para ver su descriptor. No hay respuestas preseleccionadas.
+        </div>
+        <div id="err" hidden role="alert"></div>
+        <div class="card pad">
+          <h3>1. Datos del video y de quien evalúa</h3>
+          <div class="g">
+            <label class="f">Soy<select id="m-tipo">
+                <option value="docente">Docente (rúbrica completa de 27 criterios)</option>
+                <option value="estudiante">Estudiante (formulario breve de experiencia)</option>
+              </select></label>
+            <label class="f">Alias de quien evalúa<input type="text" id="m-e" maxlength="60" placeholder="Use un alias; no escriba su nombre completo"/></label>
+            <label class="f">Título del video *<input type="text" id="m-t" maxlength="200"/></label>
+            <label class="f">Enlace (http o https)<input type="url" id="m-u" placeholder="https://…" /><span class="hint" id="h-u"></span></label>
+            <label class="f">Plataforma<select id="m-p">
+                <option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Otro</option>
+              </select></label>
+            <label class="f">Canal o creador<input type="text" id="m-c" maxlength="120"/></label>
+            <label class="f">Tema<select id="m-s"></select></label>
+            <label class="f">Nivel al que se destina<select id="m-l">
+                <option>Educación media superior</option>
+                <option>Educación secundaria</option>
+                <option>Educación superior</option>
+              </select></label>
+            <label class="f">Duración (minutos)<input type="number" id="m-d" min="0.5" max="240" step="0.5" /><span class="hint" id="h-d"></span></label>
+          </div>
+        </div>
+        <div class="card pad" id="ficha">
+          <h3>2. Ficha pedagógica (opcional, recomendada)</h3>
+          <div class="g">
+            <label class="f">Progresión de aprendizaje<input type="text" id="m-pr" maxlength="200" placeholder="Ej.: Pensamiento matemático, álgebra"/></label>
+            <label class="f">Semestre<select id="m-sm">
+                <option value="">—</option><option>1</option><option>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6</option>
+              </select></label>
+            <label class="f">Uso sugerido<select id="m-us">
+                <option value="">—</option><option>introducción</option><option>refuerzo</option>
+                <option>repaso</option><option>ampliación</option>
+              </select></label>
+            <label class="f">Idioma<input type="text" id="m-id" maxlength="60" value="Español"/></label>
+            <label class="f">Conocimientos previos necesarios<input type="text" id="m-pv" maxlength="200"/></label>
+            <label class="f">¿Lo usó en clase?<select id="m-ud">
+                <option value="">No lo he usado</option><option>funcionó</option>
+                <option>lo ajusté</option><option>lo descarté</option>
+              </select></label>
+          </div>
+          <label class="f" style="margin-top: 10px">Observaciones (qué complementar)<textarea id="m-co" maxlength="1000"></textarea></label>
+        </div>
+        <div id="form"></div>
+        <div id="exp" class="card" hidden>
+          <div class="dh">
+            <div>
+              <h3>Experiencia del estudiante</h3>
+              <p>Estas respuestas se guardan aparte: no forman parte del índice oficial del video.</p>
+            </div>
+          </div>
+        </div>
+        <div class="sticky no-print">
+          <div class="row">
+            <div class="pb"><i id="pg"></i></div><b id="pt">0 / 27</b>
+          </div>
+          <div class="row">
+            <button class="btn s" id="b-demo">Cargar ejemplo (DEMO)</button
+            ><button class="btn s" id="b-rst">Limpiar</button
+            ><button class="btn" id="b-go">Calcular resultado</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="res" hidden>
+        <div class="card pad">
+          <div class="row" style="justify-content: space-between">
+            <div>
+              <small style="color: var(--od); font-weight: 700">INFORME PEDAGÓGICO</small>
+              <h2 id="r-t" style="font-size: 22px; color: var(--g)">—</h2>
+              <p class="ref" id="r-m"></p>
+              <p class="ref" id="r-f"></p>
+              <p class="ref" id="r-lnk"></p>
+            </div>
+            <div class="row no-print">
+              <button class="btn s" onclick="print()">Imprimir / PDF</button
+              ><button class="btn" id="b-sv">Guardar evaluación</button>
+            </div>
+          </div>
+          <p id="r-gd" class="hint"></p>
+        </div>
+        <div id="r-st" hidden>
+          <div class="card pad">
+            <h3>Experiencia del estudiante</h3>
+            <div class="ov">
+              <table><thead><tr><th>Aspecto</th><th>Puntaje (1–4)</th></tr></thead>
+              <tbody id="r-sx"></tbody></table>
+            </div>
+          </div>
+        </div>
+        <div id="r-doc">
+          <div class="kpi">
+            <div class="card"><small>Índice global ponderado</small>
+              <div class="big" id="r-s">0%</div><div class="kb"><i id="r-bar" style="width: 0"></i></div>
+            </div>
+            <div class="card"><small>Mayor fortaleza</small>
+              <p id="r-b" style="font-weight: 700; color: var(--ok); margin-top: 8px">—</p></div>
+            <div class="card"><small>Área de oportunidad</small>
+              <p id="r-w" style="font-weight: 700; color: var(--mid); margin-top: 8px">—</p></div>
+          </div>
+          <div id="r-v" class="verd"></div>
+          <div class="g" style="margin-bottom: 16px">
+            <div class="card pad"><h3>Perfil por dimensión (%)</h3>
+              <div class="ch"><canvas id="cr" role="img" aria-label="Gráfica radar por dimensión"></canvas></div>
+            </div>
+            <div class="card pad"><h3>Puntaje obtenido vs. máximo</h3>
+              <div class="ch"><canvas id="cb" role="img" aria-label="Gráfica de barras por dimensión"></canvas></div>
+            </div>
+          </div>
+          <div class="card pad">
+            <h3>Diagnóstico y recomendaciones</h3>
+            <div class="c3">
+              <div><h4>Fortalezas</h4><ul id="r-str"></ul></div>
+              <div><h4>Criterios por corregir (puntaje 1 o 2)</h4><ul id="r-lo"></ul></div>
+              <div><h4>Estrategia didáctica sugerida</h4>
+                <p id="r-sg" style="font-size: 13px"></p></div>
+            </div>
+          </div>
+          <div class="card pad">
+            <h3>Resumen por dimensión</h3>
+            <div class="ov">
+              <table><thead><tr><th>Dimensión</th><th>Peso</th><th>Puntos</th><th>%</th><th>Nivel</th></tr></thead>
+              <tbody id="r-ds"></tbody></table>
+            </div>
+            <p class="ref">Nivel: Sólido ≥ 80 % · Aceptable ≥ 65 % · A mejorar &lt; 65 %. El índice global suma el % de cada dimensión multiplicado por su peso.</p>
+          </div>
+          <div class="card pad">
+            <h3>Puntaje por criterio</h3>
+            <div class="ov">
+              <table><thead><tr><th>Criterio</th><th>Puntaje (1–4)</th></tr></thead>
+              <tbody id="r-det"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cat" hidden>
+        <div class="note">
+          <b>Catálogo de materiales recomendados.</b> Solo aparecen materiales
+          con al menos <b>2 evaluaciones docentes aprobadas y autorizadas</b>.
+          El índice mostrado es la mediana (con el rango entre paréntesis). Por
+          defecto se ocultan los materiales «no recomendables».
+        </div>
+        <div class="card pad">
+          <div class="tg">
+            <label class="f">Tema<select id="c-s"></select></label
+            ><label class="f">Nivel<select id="c-l"></select></label
+            ><label class="f">Plataforma<select id="c-p"></select></label
+            ><label class="f">Buscar título o canal<input type="text" id="c-q" maxlength="80"/></label>
+            <label class="chk"><input type="checkbox" id="c-res" /> Mostrar también con reservas / no recomendables</label>
+          </div>
+          <p class="hint" id="c-n"></p>
+          <div class="ov" id="c-t"></div>
+        </div>
+      </section>
+
+      <section id="est" hidden>
+        <div class="cnt" id="e-k"></div>
+        <div class="g">
+          <div class="card pad"><h3>Evaluaciones por estado</h3>
+            <div class="ch2"><canvas id="g1" role="img" aria-label="Evaluaciones por estado"></canvas></div></div>
+          <div class="card pad"><h3>Evaluaciones por tema</h3>
+            <div class="ch2"><canvas id="g2" role="img" aria-label="Evaluaciones por tema"></canvas></div></div>
+          <div class="card pad"><h3>Promedio por dimensión (%)</h3>
+            <div class="ch2"><canvas id="g3" role="img" aria-label="Promedio por dimensión"></canvas></div></div>
+          <div class="card pad"><h3>Distribución de dictámenes</h3>
+            <div class="ch2"><canvas id="g4" role="img" aria-label="Distribución de dictámenes"></canvas></div></div>
+          <div class="card pad"><h3>Evaluaciones por mes</h3>
+            <div class="ch2"><canvas id="g5" role="img" aria-label="Evaluaciones por mes"></canvas></div>
+            <p class="hint" id="g5n"></p></div>
+          <div class="card pad"><h3>Uso en clase y dimensiones</h3>
+            <div class="ov" id="e-t"></div></div>
+        </div>
+      </section>
+
+      <section id="mod" hidden>
+        <div class="note adv" role="alert">
+          <b>Moderación local: solo demostración.</b> Cualquier persona puede
+          modificar los datos de su propio navegador; esta pantalla no es un
+          mecanismo de seguridad ni de autorización real. Los cambios se
+          sincronizan entre pestañas del mismo navegador.
+        </div>
+        <div class="card pad">
+          <div class="tg">
+            <label class="f">Estado<select id="o-s"></select></label
+            ><label class="f">Buscar<input type="text" id="o-q" maxlength="80" placeholder="Título, canal o alias"/></label
+            ><button class="btn s" id="b-restd">Restaurar datos DEMO</button>
+          </div>
+          <p class="hint" id="o-n"></p>
+          <div class="ov" id="o-t"></div>
+        </div>
+      </section>
+
+      <section id="rub" hidden>
+        <div class="note">
+          <b>Fundamento y alcance.</b> Rúbrica adaptada del cuestionario EVDM de
+          Romero-Tena et al. (2017), cuyo α de Cronbach global fue 0.92 en su
+          estudio piloto.
+          <b>Ese valor no es la confiabilidad de esta versión</b> (4 niveles, 27
+          criterios, pesos propios); debe estimarse con datos propios (exporte
+          el CSV). Los pesos y los umbrales (80 % y 65 %) son decisiones de
+          diseño provisionales.
+        </div>
+        <div class="card pad">
+          <h3>Niveles de desempeño</h3>
+          <div class="ov"><table><thead><tr><th>Puntaje</th><th>Nivel</th><th>Descriptor</th></tr></thead>
+            <tbody id="lv"></tbody></table></div>
+        </div>
+        <div class="card pad">
+          <h3>Matriz de criterios</h3>
+          <div class="ov"><table><thead><tr><th>Dimensión y peso</th><th>Criterio</th>
+            <th>Nivel 4 (evidencia)</th><th>Nivel 1 (evidencia)</th><th>Fuente</th></tr></thead>
+            <tbody id="mx"></tbody></table></div>
+        </div>
+        <div class="card pad">
+          <h3>Guía breve de calibración entre evaluadores</h3>
+          <ol style="font-size: 14px; padding-left: 20px">
+            <li>Lean juntos los descriptores de nivel 4 y de nivel 1 de cada criterio.</li>
+            <li>Evalúen por separado, sin comentar, dos o tres videos de práctica.</li>
+            <li>Comparen criterio por criterio; discutan las diferencias de 2 puntos o más y acuerden cómo interpretar el descriptor.</li>
+            <li>Anoten los acuerdos y repitan con otro video hasta que las diferencias sean pocas.</li>
+            <li>Los videos ancla con puntajes de consenso deben definirse con su equipo y documentarse.</li>
+          </ol>
+        </div>
+        <div class="card pad">
+          <h3>Reglas de publicación</h3>
+          <ul>
+            <li>Solo evaluaciones <b>aprobadas y autorizadas</b> aparecen en el catálogo; el dictamen de la rúbrica, el estado de moderación y la autorización son conceptos distintos.</li>
+            <li>Un material se publica con al menos <b>2 evaluaciones docentes</b>. Se marca <b>desacuerdo</b> si el rango del índice supera <b>15 puntos</b> o los dictámenes difieren.</li>
+            <li>Si cualquier evaluación docente incumple el criterio crítico, el material se clasifica como no recomendable.</li>
+            <li>La vigencia vence a los <b>12 meses</b> de la última evaluación y debe revalidarse.</li>
+            <li>Las evaluaciones de estudiantes no entran al índice oficial; se muestran como experiencia estudiantil.</li>
+          </ul>
+        </div>
+        <div class="card pad">
+          <h3>Referencias (APA 7)</h3>
+          <div id="rf"></div>
+        </div>
+      </section>
+
+      <section id="his" hidden>
+        <div class="card pad">
+          <h3>Cargar y guardar en CSV</h3>
+          <p class="ref">
+            Los datos se guardan en este navegador y también pueden cargarse y
+            guardarse en archivos CSV (UTF-8). El índice y el dictamen siempre
+            se recalculan desde los 27 puntajes.
+          </p>
+          <div class="row">
+            <label class="btn s" style="cursor: pointer">Cargar CSV
+              <input type="file" id="f-csv" accept=".csv,text/csv" hidden /></label
+            ><button class="btn" id="b-csv">Guardar CSV</button
+            ><button class="btn s" id="b-anon">CSV anónimo para investigación</button
+            ><button class="btn s" id="b-vinc">Vincular archivo (Chrome / Edge)</button
+            ><span class="chip" id="v-chip" hidden></span>
+          </div>
+          <p class="hint">
+            «Vincular archivo» guarda automáticamente cada cambio en el CSV
+            elegido mientras la página esté abierta. En otros navegadores use
+            «Guardar CSV».
+          </p>
+        </div>
+        <div class="card pad">
+          <div class="tg">
+            <label class="chk"><input type="checkbox" id="h-demo" /> Incluir registros de demostración</label>
+          </div>
+          <p class="hint" id="h-n"></p>
+          <div class="ov" id="h-t"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="dlg" aria-labelledby="dt">
+      <h3 id="dt" style="color: var(--g)">Importar CSV</h3>
+      <div id="db"></div>
+      <div class="row" style="margin-top: 14px" id="da"></div>
+    </dialog>
+    <footer>
+      Subsecretaría de Educación Media Superior · DGETI · CBTIS 161 «Gral.
+      Ignacio López Rayón» · Prototipo DD644 · EduVideo DEMO · Rúbrica v2.0
+    </footer>
+
+    <!-- Chart.js desde CDN (con SRI pendiente) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+            crossorigin="anonymous"></script>
+
+    <!-- ORDEN CRÍTICO: core → csv → data → config → state (que ya crea N, CS, ITEMS, EXPI) → utils → ... -->
+    <script src="js/core.js"></script>
+    <script src="js/csv.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui-form.js"></script>
+    <script src="js/ui-results.js"></script>
+    <script src="js/ui-views.js"></script>
+    <script src="js/ui-io.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
