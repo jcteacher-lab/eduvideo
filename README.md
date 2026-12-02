@@ -55,7 +55,7 @@ El proyecto está pensado como recurso de apoyo a la **planeación didáctica** 
 - **Recomendar** una estrategia de uso para cada video según su diagnóstico.
 - **Registrar** un historial local de los videos evaluados, exportable a CSV para anexarlo a la planeación.
 - **Validar** el instrumento: medir su consistencia interna (alfa de Cronbach) y el acuerdo entre evaluadores (ICC) con docentes de matemáticas.
-
+- **Servir** como prototipo didáctico en el XXIX CNPyPE 2027 y como base abierta, mejorable con evidencia, para otros planteles y asignaturas.
 
 ---
 
