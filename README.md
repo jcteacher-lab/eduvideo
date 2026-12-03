@@ -247,7 +247,7 @@ La pantalla de Resultados con los datos DEMO (índice 85.1 %, «Muy recomendable
 ### Servir local
 ```bash
 git clone https://github.com/jcteacher-lab/eduvideo.git
-cd movimientocircular
+cd eduvideo
 python3 -m http.server 8000
 # Luego abre en tu navegador:
 http://localhost:8000
