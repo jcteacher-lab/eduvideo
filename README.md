@@ -2,6 +2,7 @@
 
 Herramienta web que aplica una rúbrica de **27 criterios** para evaluar videos educativos de matemáticas de YouTube y TikTok: calcula un índice ponderado, emite un diagnóstico y sugiere una estrategia didáctica. Implementada en un **solo archivo HTML**, sin dependencias de servidor y funcional sin conexión.
 
+[**Eduvideo en línea**]https://jcteacher-lab.github.io/eduvideo/
 
 $$
 I = \sum_{d=1}^{5} w_d \left( \frac{P_d}{4\, n_d} \times 100 \right), \qquad w = (0.20,\ 0.20,\ 0.25,\ 0.20,\ 0.15)
