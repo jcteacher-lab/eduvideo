@@ -346,5 +346,17 @@
     <script src="js/ui-views.js"></script>
     <script src="js/ui-io.js"></script>
     <script src="js/app.js"></script>
+    <script>
+      // Registro del service worker (PWA). Solo por http/https:
+      // con doble clic (file://) no se intenta y la app sigue igual.
+      if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function (e) {
+            console.warn("Service worker no registrado:", e);
+          });
+        });
+      }
+    </script>
+
   </body>
 </html>
