@@ -4,7 +4,7 @@ Herramienta web que aplica una rúbrica de **27 criterios** para evaluar videos 
 
 **Eduvideo en línea -->** https://jcteacher-lab.github.io/eduvideo/
 
-📋 **Prototipo DD644** · XXIX Concurso Nacional de Prototipos y Proyectos de Emprendimiento 2027 (DGETI) · Categoría Docente — Prototipo didáctico · CBTis 161 «Gral. Ignacio López Rayón»
+📋 **Prototipo ** · XXIX Concurso Nacional de Prototipos y Proyectos de Emprendimiento 2027 (DGETI) · Categoría Docente — Prototipo didáctico · CBTis 161 «Gral. Ignacio López Rayón»
 
 $$
 I = \sum_{d=1}^{5} w_d \left( \frac{P_d}{4\, n_d} \times 100 \right), \qquad w = (0.20,\ 0.20,\ 0.25,\ 0.20,\ 0.15)
@@ -42,7 +42,7 @@ $$
 
 ## 1. Descripción general
 
-**EduVideo** es el prototipo didáctico **DD644**: una rúbrica de **cinco dimensiones y 27 criterios**, adaptada del instrumento de Romero-Tena et al. (2017) y de los criterios de calidad de Ratnayake et al. (2019), junto con su herramienta digital. Nace de un problema cotidiano: cuando un docente de matemáticas busca un video para reforzar un tema, se enfrenta a miles de resultados sin una forma sistemática de saber cuáles son correctos, pertinentes y accesibles; la disponibilidad y la popularidad de un video no garantizan su calidad educativa.
+**EduVideo** es el prototipo didáctico **DD**: una rúbrica de **cinco dimensiones y 27 criterios**, adaptada del instrumento de Romero-Tena et al. (2017) y de los criterios de calidad de Ratnayake et al. (2019), junto con su herramienta digital. Nace de un problema cotidiano: cuando un docente de matemáticas busca un video para reforzar un tema, se enfrenta a miles de resultados sin una forma sistemática de saber cuáles son correctos, pertinentes y accesibles; la disponibilidad y la popularidad de un video no garantizan su calidad educativa.
 
 El docente califica el video criterio por criterio en una **escala de 1 a 4** con niveles de desempeño descritos. La herramienta calcula el porcentaje de cada dimensión y un **índice global ponderado** (de 25 % a 100 %), aplica la regla del **criterio crítico** de rigor científico y emite un **diagnóstico** con una **estrategia didáctica sugerida**: aula invertida, apoyo presencial guiado o reemplazo del video.
 
