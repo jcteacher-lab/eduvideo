@@ -1,8 +1,10 @@
 # EduVideo · Rúbrica digital para evaluar videos educativos
 
-Herramienta web que aplica una rúbrica de **27 criterios** para evaluar videos educativos de matemáticas de YouTube y TikTok: calcula un índice ponderado, emite un diagnóstico y sugiere una estrategia didáctica. Implementada en un **solo archivo HTML**, sin dependencias de servidor y funcional sin conexión.
+Herramienta web que aplica una rúbrica de **27 criterios** para evaluar videos educativos de matemáticas de YouTube y TikTok: calcula un índice ponderado, emite un diagnóstico y sugiere una estrategia didáctica. Es un **sitio estático modular** (HTML, CSS y JavaScript, sin servidor propio ni cuentas); la versión publicada funciona en línea y, servida localmente, también sin conexión, salvo las gráficas, cuya biblioteca se carga desde un CDN.
 
 **Eduvideo en línea -->** https://jcteacher-lab.github.io/eduvideo/
+
+📋 **Prototipo DD644** · XXIX Concurso Nacional de Prototipos y Proyectos de Emprendimiento 2027 (DGETI) · Categoría Docente — Prototipo didáctico · CBTis 161 «Gral. Ignacio López Rayón»
 
 $$
 I = \sum_{d=1}^{5} w_d \left( \frac{P_d}{4\, n_d} \times 100 \right), \qquad w = (0.20,\ 0.20,\ 0.25,\ 0.20,\ 0.15)
@@ -40,9 +42,11 @@ $$
 
 ## 1. Descripción general
 
-**EduVideo** es una aplicación Web adaptada del instrumento de Romero-Tena et al. (2017) y de los criterios de calidad de Ratnayake et al. (2019), junto con su herramienta digital. Nace de un problema cotidiano: cuando un docente de matemáticas busca un video para reforzar un tema, se enfrenta a miles de resultados sin una forma sistemática de saber cuáles son correctos, pertinentes y accesibles; la disponibilidad y la popularidad de un video no garantizan su calidad educativa.
+**EduVideo** es el prototipo didáctico **DD644**: una rúbrica de **cinco dimensiones y 27 criterios**, adaptada del instrumento de Romero-Tena et al. (2017) y de los criterios de calidad de Ratnayake et al. (2019), junto con su herramienta digital. Nace de un problema cotidiano: cuando un docente de matemáticas busca un video para reforzar un tema, se enfrenta a miles de resultados sin una forma sistemática de saber cuáles son correctos, pertinentes y accesibles; la disponibilidad y la popularidad de un video no garantizan su calidad educativa.
 
 El docente califica el video criterio por criterio en una **escala de 1 a 4** con niveles de desempeño descritos. La herramienta calcula el porcentaje de cada dimensión y un **índice global ponderado** (de 25 % a 100 %), aplica la regla del **criterio crítico** de rigor científico y emite un **diagnóstico** con una **estrategia didáctica sugerida**: aula invertida, apoyo presencial guiado o reemplazo del video.
+
+> **Versión beta:** la herramienta está verificada funcionalmente (sus cálculos reproducen el cálculo manual de la rúbrica), pero la validación del instrumento —juicio de expertos y aplicación piloto para medir su confiabilidad— está **en curso** (diciembre de 2026 a marzo de 2027, antes de la fase estatal del concurso). Los datos de demostración que trae la aplicación son ficticios.
 
 El proyecto está pensado como recurso de apoyo a la **planeación didáctica** en educación media superior: cada evaluación se guarda en un historial local que el docente puede consultar al planear sus clases y exportar como respaldo.
 
@@ -109,6 +113,8 @@ El criterio **«Rigor científico y actualización»** (dimensión Pedagógica) 
 
 La hipótesis del proyecto (**H1**) es que, cuando docentes de matemáticas apliquen EduVideo a un mismo conjunto de videos, la rúbrica alcanzará una **consistencia interna aceptable** (alfa de Cronbach ≥ 0.70) y un **acuerdo entre evaluadores moderado o mayor** (coeficiente de correlación intraclase, ICC ≥ 0.60).
 
+El diseño de la validación contempla a **6 docentes de matemáticas del CBTis 161** evaluando los **mismos 50 videos** de YouTube y TikTok, seleccionados por muestreo intencional (**300 evaluaciones**), más la validación de contenido por **juicio de expertos**. Esta aplicación corresponde a la fase beta del prototipo (diciembre de 2026 a marzo de 2027) y sus resultados alimentarán la fase estatal del concurso. Hasta completarla, H1 no puede aceptarse ni rechazarse.
+
 ---
 
 ## 4. Características de la aplicación
@@ -124,6 +130,15 @@ La hipótesis del proyecto (**H1**) es que, cuando docentes de matemáticas apli
 - ✅ **Diagnóstico imprimible** y exportable, para anexarlo a la planeación didáctica.
 - ✅ **Privacidad por diseño**: los datos viven solo en el navegador del docente; la aplicación no envía información a ningún servidor.
 - ✅ **Protección de los CSV**: los textos que empiezan con `=`, `+`, `-` o `@` se escriben con apóstrofo inicial para evitar la ejecución de fórmulas al abrirlos en Excel, y el archivo lleva marca BOM UTF-8 para que los acentos se lean bien.
+- ✅ **Dos modos de evaluación**: docente (rúbrica completa de 27 criterios) y estudiante (formulario breve de experiencia de 5 ítems, que se guarda aparte y **no** forma parte del índice oficial).
+- ✅ **Ficha pedagógica opcional**: progresión de aprendizaje, semestre, uso sugerido, conocimientos previos y si el video ya se usó en clase.
+- ✅ **Catálogo de materiales recomendados**: aparecen los materiales con al menos 2 evaluaciones docentes aprobadas y autorizadas, con su índice mediano y señales de desacuerdo entre evaluadores o de vigencia vencida (12 meses).
+- ✅ **Estadísticas**: conteos por estado, tema y mes, promedio por dimensión y distribución de dictámenes.
+- ✅ **Moderación local (demostrativa)**: flujo de estados —pendiente, aprobada, requiere corrección, rechazada, retirada— con motivo y registro de cambios; sin servidor, cada navegador modera únicamente sus propios datos.
+- ✅ **Importación de CSV** con vista previa (fusionar con los datos actuales o reemplazarlos) y **CSV anónimo para investigación**, con identificadores sustituidos por códigos con hash.
+- ✅ **Vinculación de un archivo CSV** (Chrome/Edge): cada cambio se guarda automáticamente en el archivo elegido mientras la página está abierta.
+- ✅ **Datos de demostración**: 30 registros ficticios (`data/demo.csv`) que se cargan al primer uso y pueden restaurarse desde Moderación.
+- ✅ **Continuidad entre versiones**: al primer uso se migran las evaluaciones guardadas por la versión anterior (archivo único v2) y los cambios se sincronizan entre las pestañas abiertas del mismo navegador.
 
 ---
 
@@ -131,31 +146,36 @@ La hipótesis del proyecto (**H1**) es que, cuando docentes de matemáticas apli
 
 ### 5.1 Flujo básico
 
-1. **Abre** el archivo `index.html` en el navegador (doble clic). Se abre en la pestaña **Evaluador**.
+1. **Abre** la aplicación: en línea, en <https://jcteacher-lab.github.io/eduvideo/>, o sirve la carpeta del proyecto con un servidor local (véase §8). Se abre en la pestaña **Evaluador**. (Abrir `index.html` con doble clic funciona solo en parte: el navegador bloquea la carga de los datos de demostración.)
 2. **Registra** los datos del video que vas a valorar.
 3. **Califica** los 27 criterios en la escala de 1 a 4, apoyándote en los descriptores de cada nivel.
 4. **Consulta** la pestaña **Resultados**: índice global, diagnóstico por dimensión y estrategia sugerida.
-5. **Guarda** la evaluación en el historial.
-6. **Respalda** tu historial con **Exportar CSV** desde la pestaña Historial.
+5. **Guarda** la evaluación con **Guardar evaluación** (queda como pendiente de moderación).
+6. **Respalda** tu historial con **Guardar CSV** desde la pestaña **Datos y CSV**.
 
 ### 5.2 Controles interactivos
 
 | Control | Efecto |
 |---------|--------|
-| **Pestaña Evaluador** | Formulario de datos del video y calificación de los 27 criterios. |
-| **DEMO** | Carga el patrón de demostración (calificaciones 4-3-4-3-3 por dimensión) para ver un resultado completo de ejemplo. |
-| **Pestaña Resultados** | Muestra el índice global, el veredicto, la gráfica por dimensión, el diagnóstico y la estrategia sugerida. |
-| **Pestaña Rúbrica** | Muestra los niveles de desempeño, la matriz de criterios con su fuente y las referencias. |
-| **Guardar en historial** | Conserva la evaluación en este navegador. |
-| **Pestaña Historial** | Lista las evaluaciones guardadas; permite volver a verlas o eliminarlas. |
-| **Exportar CSV** | Descarga el historial completo como respaldo (UTF-8, una fila por evaluación). |
+| **Pestaña Evaluador** | Formulario de datos del video, ficha pedagógica y calificación de los 27 criterios. |
+| **Modo estudiante** | Formulario breve de experiencia (5 ítems); se guarda aparte y no entra al índice oficial del video. |
+| **Cargar ejemplo (DEMO)** | Carga el patrón de demostración (calificaciones 4-3-4-3-3) para ver un resultado completo de ejemplo. |
+| **Pestaña Resultados** | Muestra el índice global, el veredicto, las gráficas por dimensión, el diagnóstico y la estrategia sugerida. |
+| **Pestaña Catálogo** | Materiales publicables (al menos 2 evaluaciones docentes aprobadas y autorizadas) con su índice mediano. |
+| **Pestaña Estadísticas** | Conteos por estado, tema y mes; promedio por dimensión y distribución de dictámenes. |
+| **Pestaña Moderación** | Cambia el estado de cada evaluación (con motivo cuando aplica) y con ello su publicación en el catálogo. Moderación local, solo demostrativa. |
+| **Pestaña Rúbrica** | Muestra los niveles de desempeño, la matriz de criterios con su fuente, la guía de calibración, las reglas de publicación y las referencias. |
+| **Guardar evaluación** | Conserva la evaluación en este navegador, como pendiente de moderación. |
+| **Pestaña Datos y CSV** | Lista las evaluaciones guardadas; permite verlas o eliminarlas, cargar un CSV y guardar respaldos. |
+| **Guardar CSV / CSV anónimo** | Descarga el historial completo como respaldo (UTF-8, una fila por evaluación) o una versión anonimizada para investigación. |
+| **Vincular archivo** | En Chrome/Edge, guarda automáticamente cada cambio en un archivo CSV elegido. |
 
 ### 5.3 Ejemplo guiado
 
-1. Abre la aplicación y pulsa **DEMO**: se carga el patrón de demostración de la herramienta.
+1. Abre la aplicación y pulsa **Cargar ejemplo (DEMO)**: se carga el patrón de demostración de la herramienta.
 2. Ve a **Resultados**: el índice es **85.1 %** y el veredicto **«Muy recomendable»**. Son los mismos valores del ejemplo verificado del manual de usuario: los cálculos de la aplicación reproducen el cálculo manual de la rúbrica. (Los datos DEMO son ficticios; no son evaluaciones reales.)
 3. Regresa al **Evaluador** y baja el criterio **«Rigor científico y actualización»** a **1**. Aunque el índice se mantenga alto, el veredicto cambia a **«No recomendable»**: acabas de ver la regla del criterio crítico en acción.
-4. Guarda la evaluación en el historial y expórtala a CSV para ver su fila con los porcentajes por dimensión y los 27 puntajes.
+4. Guarda la evaluación y expórtala a CSV para ver su fila con los porcentajes por dimensión y los 27 puntajes.
 
 ### 5.4 Cómo leer el resultado
 
@@ -172,31 +192,49 @@ El diagnóstico por dimensión indica **qué** corregir: la dimensión con menor
 
 | Registro | Contenido | Cómo se guarda |
 |----------|-----------|----------------|
-| **Historial de evaluaciones** | Cada evaluación guardada: datos del video, los 27 puntajes, el porcentaje por dimensión, el índice global y el veredicto. Se conserva en el navegador aunque se cierre la página. | **Guardar en historial** (pestaña Evaluador) · se consulta y depura en la pestaña **Historial** |
-| **Respaldo CSV** | Todo el historial en una tabla: una fila por evaluación, el porcentaje de cada dimensión y los 27 puntajes. | **Exportar CSV** (pestaña Historial) → archivo UTF-8 que abre en Excel u hojas de cálculo |
+| **Historial de evaluaciones** | Cada evaluación guardada: datos del video, los 27 puntajes, el porcentaje por dimensión, el índice global y el veredicto. Se conserva en el navegador aunque se cierre la página. | **Guardar evaluación** (pestaña Resultados) · se consulta y depura en la pestaña **Datos y CSV** |
+| **Respaldo CSV** | Todo el historial en una tabla: una fila por evaluación, el porcentaje de cada dimensión y los 27 puntajes. | **Guardar CSV** (pestaña Datos y CSV) → archivo UTF-8 que abre en Excel u hojas de cálculo |
+| **CSV anónimo** | La misma información sin alias ni enlaces: identificadores con hash, para compartir datos con fines de investigación. | **CSV anónimo para investigación** (pestaña Datos y CSV) |
 
-**Respaldo y cambio de equipo.** El historial vive en el navegador y el equipo donde se guardó: no se sincroniza entre dispositivos. Antes de cambiar de equipo o de navegador, exporta el CSV. Si llega una nueva versión del archivo de la aplicación, el historial se conserva al abrir la nueva versión desde la misma ubicación y el mismo navegador.
+**Respaldo y cambio de equipo.** El historial vive en el navegador y el equipo donde se guardó: no se sincroniza entre dispositivos. Antes de cambiar de equipo o de navegador, exporta el CSV. Al primer uso, la aplicación migra automáticamente las evaluaciones que la versión anterior (archivo único v2) hubiera guardado en el mismo navegador.
 
 ---
 
 ## 6. Arquitectura del proyecto
 
-El proyecto es deliberadamente mínimo: **un solo archivo HTML** que contiene la estructura, los estilos, los datos de la rúbrica, la lógica de cálculo y la biblioteca de gráficas. Debe conservarse junto a su documentación:
+El proyecto es un **sitio estático modular**: un `index.html` con la estructura de las siete pestañas, una hoja de estilos y doce módulos JavaScript que se cargan en orden, sin paso de compilación. Debe conservarse junto a su documentación:
 
 ```text
-EduVideo/
-├── Index.html    # La aplicación principal
-├── styles.css    # Hoja de estilos
-├── /js
-├── /data
-├── /scripts
-├── README.md                             # Este documento
-└── LICENSE                               # Texto de la licencia
+eduvideo/
+├── index.html               # Estructura: las siete pestañas
+├── styles.css               # Hoja de estilos
+├── js/                      # Módulos de la aplicación
+│   ├── data.js              # La rúbrica: dimensiones, criterios, niveles, umbrales
+│   ├── core.js              # Núcleo de cálculo (funciones puras, sin DOM)
+│   ├── csv.js               # Importación y exportación CSV
+│   ├── config.js            # Catálogos y constantes (temas, estados, clave local)
+│   ├── state.js             # Estado en memoria y arranque del núcleo
+│   ├── storage.js           # Persistencia, migración v2 y sincronización entre pestañas
+│   ├── utils.js             # Utilidades de DOM, escape HTML y cálculo memoizado
+│   ├── ui-form.js           # Formulario del evaluador y del estudiante
+│   ├── ui-results.js        # Informe pedagógico individual y gráficas
+│   ├── ui-views.js          # Catálogo, estadísticas, moderación, rúbrica e historial
+│   ├── ui-io.js             # Descarga/carga de CSV y vinculación de archivo
+│   ├── app.js               # Arranque y cableado de controles
+│   └── test/                # Pruebas del núcleo (node --test)
+├── data/demo.csv            # 30 registros ficticios de demostración
+├── scripts/compute-sri.sh   # Utilidad para calcular el hash SRI de Chart.js
+├── site.webmanifest         # Manifiesto web (PWA en preparación, véase §10)
+├── favicon.svg · favicon.ico · *.png   # Íconos
+├── README.md                # Este documento
+└── LICENSE                  # Texto de la licencia
 ```
 
-### 6.1 Index.html
+### 6.1 Organización modular
 
-El archivo se organiza su contenido en: la **interfaz** de cuatro pestañas (Evaluador, Resultados, Rúbrica, Historial), los **datos de la rúbrica** (los 27 criterios con su dimensión, sus descriptores de nivel y su fuente), la **lógica de cálculo** (porcentajes por dimensión, índice ponderado, regla del criterio crítico y umbrales) y el **historial** sobre el almacenamiento local del navegador. Que todo viva en un archivo hace que la herramienta se pueda compartir por correo o memoria USB y funcionar en cualquier equipo, sin instalación.
+La **interfaz** vive en `index.html` (Evaluador, Resultados, Catálogo, Estadísticas, Moderación, Rúbrica, Datos y CSV) y `styles.css`. Los **datos de la rúbrica** están en `js/data.js`; el **cálculo**, en `js/core.js`, un módulo de funciones puras que también corre en Node.js para las pruebas automatizadas (`js/test/`); la **persistencia**, en `js/storage.js`, y la **entrada/salida CSV**, en `js/csv.js` y `js/ui-io.js`.
+
+Dos recursos se cargan en tiempo de ejecución: la biblioteca de gráficas **Chart.js 4.4.7**, desde el CDN de jsDelivr (sin conexión, las gráficas simplemente no se dibujan y el resto de la aplicación sigue funcionando), y el archivo `data/demo.csv`, que se descarga al primer uso. Por eso la aplicación debe servirse por http(s): con `file://` el navegador bloquea esa descarga.
 
 ### 6.2 Los datos de la rúbrica en el código
 
@@ -216,18 +254,21 @@ El cálculo es una función directa de las 27 calificaciones: no hay estado ocul
 
 ### 6.4 Estado y almacenamiento local
 
-El único estado persistente es el **historial de evaluaciones**, guardado en el `localStorage` del navegador. No hay base de datos, servidor ni cuentas: cada docente conserva **su propio** historial en su equipo. La contrapartida es que el historial no se comparte ni se sincroniza; el mecanismo de respaldo y traslado es la exportación a CSV.
+El único estado persistente es el **historial de evaluaciones**, guardado en el `localStorage` del navegador (clave interna `eduvideo_dd644_v3`, esquema 3; al primer uso se migran las evaluaciones de la clave anterior, `eduvideo_dd644_v2`). Los cambios se propagan entre las pestañas abiertas del mismo navegador. No hay base de datos, servidor ni cuentas: cada docente conserva **su propio** historial en su equipo. La contrapartida es que el historial no se comparte ni se sincroniza; el mecanismo de respaldo y traslado es la exportación a CSV.
 
 ---
 
 ## 7. Interfaz y salidas visuales
 
-La aplicación se compone de cuatro pestañas:
+La aplicación se compone de siete pestañas:
 
-- **Evaluador:** datos del video y la rejilla de calificación de los 27 criterios, agrupados por dimensión.
-- **Resultados:** el índice global con su veredicto, la gráfica de barras por dimensión, el diagnóstico con los criterios por corregir y la estrategia sugerida.
-- **Rúbrica:** la matriz completa de criterios con niveles de desempeño, fuente de cada criterio y referencias — la misma rúbrica del Anexo A del informe del proyecto.
-- **Historial:** la lista de evaluaciones guardadas en ese navegador, con acceso a cada resultado y a la exportación CSV.
+- **Evaluador:** datos del video, ficha pedagógica opcional y la rejilla de calificación de los 27 criterios, agrupados por dimensión; en modo estudiante, el formulario breve de experiencia (5 ítems).
+- **Resultados:** el índice global con su veredicto, las gráficas (radar y barras) por dimensión, el diagnóstico con los criterios por corregir y la estrategia sugerida.
+- **Catálogo:** materiales con al menos 2 evaluaciones docentes aprobadas y autorizadas, con índice mediano, rango y señales de desacuerdo, vigencia vencida o criterio crítico.
+- **Estadísticas:** conteos por estado de moderación, tema y mes, promedio por dimensión, distribución de dictámenes y uso en clase.
+- **Moderación:** cambio de estado de cada evaluación, con motivo obligatorio al rechazar, pedir corrección o retirar, y registro de cambios. Es local y demostrativa (véase §10).
+- **Rúbrica:** la matriz completa de criterios con niveles de desempeño, fuente de cada criterio y referencias — la misma rúbrica del Anexo A del informe del proyecto —, más la guía breve de calibración entre evaluadores y las reglas de publicación del catálogo.
+- **Datos y CSV:** la lista de evaluaciones guardadas en ese navegador, la carga de archivos CSV (con vista previa para fusionar o reemplazar), el respaldo CSV, el CSV anónimo para investigación y la vinculación de un archivo CSV en Chrome/Edge.
 
 **Código de veredictos:**
 
@@ -243,9 +284,12 @@ La pantalla de Resultados con los datos DEMO (índice 85.1 %, «Muy recomendable
 
 ## 8. Instalación y ejecución
 
-**No requiere instalación ni servidor.**
+**No requiere instalación.**
+
+**En línea (recomendado):** abre <https://jcteacher-lab.github.io/eduvideo/>.
 
 ### Servir local
+
 ```bash
 git clone https://github.com/jcteacher-lab/eduvideo.git
 cd eduvideo
@@ -253,11 +297,14 @@ python3 -m http.server 8000
 # Luego abre en tu navegador:
 http://localhost:8000
 ```
+
+**Nota:** abrir `index.html` con doble clic (`file://`) no basta: el navegador bloquea la descarga de `data/demo.csv`, así que no se cargan los registros de demostración. Usa la versión en línea o el servidor local.
+
 ---
 
 ## 9. Compatibilidad
 
-La aplicación usa HTML, CSS y JavaScript actuales, la biblioteca Chart.js (embebida en el propio archivo) para las gráficas, `localStorage` para el historial y `Blob` para la descarga del CSV. Está pensada para las versiones actuales de Chrome, Edge, Firefox y Safari, de escritorio y móvil, y funciona **sin conexión a internet**.
+La aplicación usa HTML, CSS y JavaScript actuales, `localStorage` para el historial y `Blob` para la descarga del CSV. La biblioteca **Chart.js se carga desde el CDN** de jsDelivr: sin conexión a internet las gráficas no se dibujan, pero el cálculo, el catálogo, la moderación y el historial siguen funcionando. La vinculación automática de un archivo CSV usa la File System Access API, disponible solo en Chrome y Edge; en otros navegadores se usa «Guardar CSV». Está pensada para las versiones actuales de Chrome, Edge, Firefox y Safari, de escritorio y móvil.
 
 Si el navegador bloquea el almacenamiento local (por ejemplo, en algunos modos de navegación privada), la aplicación calcula y muestra resultados, pero el historial no se conserva al cerrar la página.
 
@@ -265,11 +312,15 @@ Si el navegador bloquea el almacenamiento local (por ejemplo, en algunos modos d
 
 ## 10. Limitaciones conocidas
 
+- Es una **versión beta** (la propia aplicación se presenta como DEMO): la confiabilidad del instrumento (alfa de Cronbach e ICC) y la validación de contenido por jueces expertos están **en curso**; los pesos por dimensión y los umbrales de decisión son decisiones de diseño aún sin validar empíricamente.
 - La rúbrica es una **adaptación** de instrumentos previos (Romero-Tena et al., 2017; Ratnayake et al., 2019), no un instrumento nuevo: sus valores de confiabilidad originales (por ejemplo, el α = 0.92 reportado por Romero-Tena et al.) corresponden a **su** instrumento y no a esta versión.
 - El **historial es local** a un navegador y un equipo: no existe catálogo compartido entre docentes ni sincronización; el respaldo es el CSV exportado.
 - Los **datos DEMO son ficticios**: sirven para explorar la aplicación y verificar sus cálculos, no son evaluaciones reales.
 - La rúbrica valora el **video como recurso**, no su efecto en el aprendizaje del alumnado, que requeriría otro diseño de estudio.
-- El archivo pesa **aprox. 500 KB** porque la biblioteca de gráficas va embebida; es el costo de funcionar sin conexión en un solo archivo.
+- Las **gráficas dependen del CDN** de Chart.js: el atributo de integridad (SRI) está **pendiente de aplicar** —el repositorio incluye `scripts/compute-sri.sh` para calcularlo— y sin conexión a internet las gráficas no se dibujan.
+- La **PWA está en preparación**: el repositorio incluye el manifiesto web y los íconos, pero el manifiesto aún no se enlaza desde `index.html`, sus nombres son provisionales, las rutas de sus íconos son absolutas y no hay *service worker*; por ahora la aplicación **no es instalable** ni funciona por completo sin conexión.
+- La **moderación es local y demostrativa**: sin servidor ni cuentas, cualquier persona puede aprobar, corregir o retirar evaluaciones **de su propio navegador**; no es un mecanismo de autorización real entre docentes.
+- Con `file://` (doble clic sobre `index.html`) **no se cargan los datos de demostración**, porque el navegador bloquea la descarga de `data/demo.csv`.
 - La escala es de **1 a 4 sin punto cero**: por eso el índice mínimo posible es 25 % y no 0 %.
 
 ---
@@ -277,8 +328,9 @@ Si el navegador bloquea el almacenamiento local (por ejemplo, en algunos modos d
 ## 11. Posibles extensiones
 
 - Completar la validación (juicio de expertos y piloto de 300 evaluaciones) y publicar los resultados de confiabilidad y acuerdo.
-- Publicar la herramienta en línea (GitHub Pages) y enlazarla con código QR desde el cartel del proyecto.
-- Importar el CSV de respaldo para restaurar el historial en otro equipo.
+- Enlazar la versión en línea con un código QR desde el cartel del proyecto.
+- Completar la PWA: enlazar el manifiesto, corregir sus nombres y rutas, y añadir un *service worker* para trabajar sin conexión.
+- Aplicar el atributo de integridad (SRI) a la biblioteca de gráficas cargada desde el CDN.
 - Versiones de la rúbrica para otras asignaturas, ajustando la dimensión didáctica.
 - Un catálogo institucional compartido de videos ya evaluados, con el historial de cada docente como aporte.
 - Analizador de resultados del piloto: cálculo de alfa de Cronbach e ICC directamente desde el CSV exportado.
